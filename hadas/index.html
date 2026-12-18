@@ -21,7 +21,7 @@
   // ===== טעינה מהירה: מבקשים את נתוני הפתיחה מהשרת כבר עכשיו, במקביל לציור הדף =====
   (function () {
     var EXEC = 'https://script.google.com/macros/s/AKfycbzKa0yoPSbxGLFiWDMAVHVoOpJpIFgB0or0xkF5wuRngxu1Zm1GU9llcK9MWzLEb8ESmQ/exec';   // כתובת הסקריפט ב-Google (גם קישור הגיבוי)
-    var BUILD = 'd124d36f73';
+    var BUILD = 'f98abcefaf';
     window.HODAYA_API = EXEC;
     window.HODAYA_EXEC = EXEC;
     document.documentElement.className += ' booting';
@@ -486,17 +486,15 @@
   .stk-sp { flex: 0 0 auto; filter: grayscale(1); opacity: .9; }
 
   @media print {
-    @page { size: A4; margin: 10mm; }
+    @page { size: A4; margin: 0; }
     .no-print, .lockbar, .toast { display: none !important; }
     html, body { background: #fff !important; min-height: 0 !important; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .qr-box { box-shadow: none; padding: 0; }
-    .qr-page { padding-top: 30mm; }
     .qr-page h1, .qr-page .sub, .q-cap { color: #000; }
     #q-sign .q-cap { font-size: 11mm; }
     #q-sign .q-cap .sprig { width: 16mm; height: 6.5mm; }
     .qr-box svg { width: 120mm; height: 120mm; }
-    .sheet { margin: 0 auto; }
   }
 .test-banner{position:fixed;top:0;left:0;right:0;z-index:70;background:#fff3c4;color:#6b4a00;border-bottom:1px solid #e6c766;text-align:center;font-size:13px;font-weight:600;padding:5px 10px calc(5px);padding-top:calc(5px + env(safe-area-inset-top))}
 body.testing{padding-top:30px}
@@ -768,7 +766,6 @@ html[dir="ltr"] .game .g-row input{text-align:left}
 }
 @media print{
   html,body{background:#fff !important}
-  .qr-page.invite{border:0;box-shadow:none;padding-top:12mm}
   /* מדפסת שחור-לבן: "הדס" בצבע אחיד וכהה, ושאר הטקסט שחור */
   .qr-page .baby{display:none}
   .qr-page .baby-g{color:#2f2b28;-webkit-text-stroke:1.15px #2f2b28;text-shadow:none}
@@ -911,10 +908,7 @@ html[dir="ltr"] .game .g-row input{text-align:left}
 .np-empty{text-align:center;color:#a33}
 .np-foot{position:relative;text-align:center;margin-top:6mm;break-inside:avoid;page-break-inside:avoid}
 .np-fam{font-size:13pt;font-weight:500;margin:0}
-@page nishmat{size:A4;margin:16mm 18mm 18mm}
 @media print{
-  body.print-nishmat #q-nishmat{page:nishmat;box-shadow:none;margin:0;padding:0;max-width:none;overflow:visible}
-  body.print-nishmat .nfl{position:fixed}
   body.print-nishmat .qr-tools{display:none}
   .bigscreen{display:none !important}
 }
@@ -940,8 +934,6 @@ a.btn{text-decoration:none;box-sizing:border-box}
 @media (max-width:420px){
   .atabs .atabs-row button{font-size:13px;padding:8px 4px}
   .rtabs button{font-size:12px}
-  .nish-print{padding:10mm 8mm}
-  .np-head{margin:0 6mm 4mm}
 }
 
 /* ===== תחושת לחיצה מיידית ===== */
@@ -1046,8 +1038,8 @@ section.scr-in{animation:scrIn .28s var(--ease) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* סרגל ניווט בתחתית */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;justify-content:space-around;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,252,247,.92);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid rgba(201,164,92,.25);box-shadow:0 -6px 24px rgba(80,50,20,.07)}
-.bnav button{flex:1;max-width:120px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;border-radius:16px;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;position:relative;transition:color .2s,background .2s}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;justify-content:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,252,247,.92);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid rgba(201,164,92,.25);box-shadow:0 -6px 24px rgba(80,50,20,.07)}
+.bnav button{flex:0 1 88px;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;border-radius:16px;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;position:relative;transition:color .2s,background .2s}
 .bnav button.hidden{display:none}
 .bnav .bi{font-size:24px;line-height:1;filter:grayscale(.55);opacity:.8;transition:transform .25s var(--ease),filter .2s,opacity .2s}
 .bnav button.on{color:var(--coral);background:var(--rose-soft)}
@@ -1079,11 +1071,11 @@ body.has-nav.uploading .toast{bottom:calc(var(--navh) + 96px + env(safe-area-ins
 .ustrip .ut{position:relative;flex:0 0 58px;width:58px;height:58px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#efe3d2,#f6ece0)}
 .ustrip .ut img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
 .ustrip .ut:not(.ok) img{filter:brightness(.72)}
-.ustrip .ut svg{position:absolute;inset:7px;width:44px;height:44px;transform:rotate(-90deg)}
+.ustrip .ut>svg{position:absolute;inset:7px;width:44px;height:44px;transform:rotate(-90deg)}
 .ustrip .ut .trk{fill:none;stroke:rgba(255,255,255,.35);stroke-width:3.5}
 .ustrip .ut .arc{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
 .ustrip .ut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;opacity:0;transform:scale(.5);transition:all .35s var(--ease)}
-.ustrip .ut.ok svg{opacity:0;transition:opacity .3s}
+.ustrip .ut.ok>svg{opacity:0;transition:opacity .3s}
 .ustrip .ut.ok b{opacity:1;transform:none;background:rgba(90,122,66,.55)}
 .ustrip .ut.wait{animation:skel 1.4s ease-in-out infinite}
 .ustrip.cele{border-color:#cfdcb8;background:linear-gradient(180deg,#f5f9ee,#fffdf9);animation:cele .6s var(--ease)}
@@ -1137,6 +1129,312 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
 
 /* מסך תודה ומסך כניסה */
 #s-who .card,#s-back .card{padding:26px 22px}
+
+/* המירוץ לאלבום: כרטיס הזמנה בתוך מסך התמונות */
+.race-inline{margin:4px 16px 14px;padding:18px 18px 14px;border-radius:22px;background:linear-gradient(160deg,#fff9f0 0%,#fdf1e4 100%);border:1px solid rgba(201,164,92,.35);box-shadow:0 8px 24px rgba(120,80,40,.08);animation:praIn .45s var(--ease) both}
+.race-inline.hidden{display:none}
+.race-inline .pra-head{display:flex;gap:14px;align-items:flex-start}
+.race-inline .pra-ico{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;background:var(--gold-soft);border:1px solid rgba(201,164,92,.4)}
+.race-inline .pra-txt b{display:block;font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--ink);margin:2px 0 4px}
+.race-inline .pra-txt span{display:block;font-size:16px;line-height:1.5;color:var(--ink)}
+.race-inline .pra-btns{display:flex;gap:10px;margin-top:14px}
+.race-inline .pra-btns .btn{flex:1;min-height:52px;margin:0;font-size:17px;padding:10px 12px}
+.race-inline .pra-note{margin:10px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+@keyframes praIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.race-inline{animation:none}}
+@media print{.race-inline{display:none !important}}
+
+/* תגובות בצפייה בתמונה: תמיד שורה אחת, גם בטלפון צר (עד 320 פיקסלים). המספר בתג קטן בפינה, כדי שלא ירחיב את הכפתור */
+.viewer .reacts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;width:100%;box-sizing:border-box;max-width:420px;margin:0 auto;align-self:center;padding:12px 12px 14px;flex-wrap:nowrap}
+.viewer .reacts button{position:relative;min-width:0;width:100%;min-height:60px;padding:0;margin:0;font-size:clamp(28px,9vw,34px);line-height:1;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.viewer .reacts button small{position:absolute;top:-7px;inset-inline-end:-5px;min-width:21px;height:21px;padding:0 5px;margin:0;border-radius:11px;background:var(--coral);color:#fff;font-family:var(--sans,inherit);font-size:12px;font-weight:700;line-height:21px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);opacity:1}
+.viewer .reacts button.mine small{background:var(--gold);color:#2a2017}
+/* ===== סבב 5ג: אייקונים משלנו, תגובות מעוצבות, כפתור צף, פסים עליונים, בית "מה קורה עכשיו" ===== */
+/* אייקון קווי: קו אחיד ועגול, בצבע הטקסט שסביבו. מילוי עדין לפי הקשר (--icf) */
+.ic{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic+*,.ic{margin:0}
+.ic-heart{color:var(--gold);--icf:#f6e4bd}
+.ic-sparkle,.ic-trophy,.ic-star{color:var(--gold);--icf:#f8ecd2}
+.ic-star{stroke-width:1.3;color:#b8893f}
+.ic-star-o{color:#c9b28a}
+.ic-medal{--icm:#f1d98f;color:#a57b2c}
+.ic-medal.m2{--icm:#e3e3e6;color:#7d7f86}
+.ic-medal.m3{--icm:#ebc29d;color:#9a5f33}
+.ic-check,.ic-check-c{color:var(--sage)}
+.ic-alert{color:#b4552f;--icf:#fbe3c9}
+.ic-leaf{color:var(--sage);--icf:#e3ebd3}
+.ic-flask{color:#6b4a00}
+.ic-signal{color:inherit}
+/* תגובה: אייקון צבעוני מלא */
+.rxi{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.26em;flex:none;overflow:visible}
+
+/* הסרגל התחתון */
+.bnav .bi{filter:none !important;opacity:1 !important;display:flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:12px;transition:background .2s,transform .25s var(--ease)}
+.bnav .bi .ic{width:25px;height:25px;stroke-width:1.7}
+.bnav button{color:var(--mute)}
+.bnav button.on .bi{background:rgba(196,92,72,.12);transform:translateY(-1px)}
+.bnav button.on .bi .ic{--icf:rgba(196,92,72,.16);stroke-width:1.9}
+
+/* הודעות */
+.toast .t-ico .ic{width:25px;height:25px;color:var(--coral);--icf:rgba(196,92,72,.10)}
+.toast .t-ico .rxi{width:28px;height:28px}
+.toast .t-msg .ic{width:1.05em;height:1.05em}
+
+/* אייקונים בעיגולים של כרטיסים */
+.race-card .ra-ico .ic,.race-inline .pra-ico .ic{width:56%;height:56%;color:var(--goldt);--icf:#fbefd6}
+.invite-empty .ee-ico .ic{width:42px;height:42px;color:var(--coral);--icf:#fff6ef}
+#p-grid .invite-empty .ee-go{display:none}
+.ustrip .ut b .ic{position:static;width:26px;height:26px;color:#fff;stroke-width:2.4;transform:none}
+.ustrip .us-ok .ic{color:var(--sage);stroke-width:2.4}
+.btn .ic{width:1.25em;height:1.25em;vertical-align:-.26em;margin-inline-end:.15em}
+.linkbtn .ic{margin-inline-end:.2em}
+
+/* ===== פסים בראש המסך: מיכל אחד, אחד מתחת לשני ===== */
+.topstack{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;flex-direction:column;pointer-events:none}
+.topstack>*{pointer-events:auto}
+.topstack>.hidden{display:none !important}
+.topstack .test-banner,.topstack .netbar{position:static;inset:auto;z-index:auto;border-radius:0}
+.topstack .test-banner{padding:7px 12px;font-size:14px;line-height:1.35}
+.topstack .netbar{padding:8px 16px}
+.topstack .moment{position:relative;top:auto;left:auto;right:auto;margin:8px 10px;z-index:auto}
+.topstack .test-banner.tfirst{padding-top:calc(7px + env(safe-area-inset-top))}
+.topstack .netbar.tfirst{padding-top:calc(8px + env(safe-area-inset-top))}
+.topstack .moment.tfirst{margin-top:calc(8px + env(safe-area-inset-top))}
+.topstack .test-banner .ic,.topstack .netbar .ic{width:1.2em;height:1.2em;margin-inline-end:.25em}
+body.testing{padding-top:0}
+body.testing .topbar,body.testing .moment{top:auto}
+body.has-top{padding-top:var(--toph,0px)}
+body.has-top .topbar{top:var(--toph,0px)}
+body.has-top .newpill{top:calc(var(--toph,0px) + 10px)}
+@media print{.topstack{display:none !important}}
+
+/* ===== הכפתור הצף במסך התמונות ===== */
+#s-photos .upload-bar{padding-bottom:0}
+#s-photos .grid{padding-bottom:calc(var(--fabh,96px) + 18px) !important}
+.fab{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 0px);z-index:17;padding:26px 12px 10px;pointer-events:none;display:none;flex-direction:column;align-items:center}
+body.on-photos .fab{display:flex}
+body.has-nav .fab{bottom:calc(var(--navh) + env(safe-area-inset-bottom))}
+/* דהייה רכה: הפיד נעלם בעדינות מאחורי הכפתור */
+.fab::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(247,241,230,0),rgba(247,241,230,.86) 42%,rgba(247,241,230,.97));pointer-events:none}
+.fab>*{pointer-events:auto;width:100%;max-width:560px}
+.fab .ustrip{margin:0 0 8px;padding:10px 12px 10px;box-shadow:0 8px 26px rgba(80,50,20,.12)}
+.fab .ustrip .us-head{margin-bottom:8px;font-size:15px}
+.fab .ustrip .ut{flex-basis:46px;width:46px;height:46px;border-radius:13px}
+.fab .ustrip .ut>svg{inset:5px;width:36px;height:36px}
+.fab-row{display:flex;gap:8px;align-items:stretch}
+.fab .btn.upload{flex:1 1 auto;width:auto;margin:0;min-height:58px;font-size:19px;border-radius:999px;box-shadow:0 10px 26px rgba(90,122,66,.34),0 2px 6px rgba(90,122,66,.2);display:flex;align-items:center;justify-content:center;gap:8px}
+.fab .btn.upload .ic{width:26px;height:26px;stroke-width:1.9;--icf:rgba(255,255,255,.16);--icb:rgba(255,255,255,.12);margin:0}
+.race-pill{flex:0 0 auto;max-width:44%;min-height:58px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(201,164,92,.6);background:#fffdf9;color:var(--goldt);font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(80,50,20,.12)}
+.race-pill.hidden{display:none}
+.race-pill .ic{width:22px;height:22px;color:var(--gold);--icf:#fbefd6}
+.race-pill .rp-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.race-pill .rp-n{flex:none;background:var(--gold-soft);border-radius:999px;padding:2px 8px;font-size:13px;color:var(--goldt)}
+.race-pill.now{max-width:52%}
+.race-pill:active{transform:scale(.97)}
+/* במסך התמונות הכפתור הצף מראה את ההתקדמות, אז הפס התחתון הכללי מוסתר שם */
+body.on-photos .lockbar{display:none !important}
+body.on-photos .toast{bottom:calc(var(--navh) + env(safe-area-inset-bottom) + var(--fabh,96px) + 4px) !important}
+body.on-photos:not(.has-nav) .toast{bottom:calc(env(safe-area-inset-bottom) + var(--fabh,96px) + 4px) !important}
+.race-join-wrap{display:none}
+
+/* ===== תגובות ===== */
+.viewer .reacts button{font-size:16px}
+.viewer .reacts button .rxi{width:36px;height:36px;transition:transform .25s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.viewer .reacts button.mine .rxi{transform:scale(1.12)}
+.viewer .reacts button.popme .rxi{animation:rxtap .45s var(--ease)}
+@keyframes rxtap{0%{transform:scale(1)}35%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.92)}100%{transform:scale(1.12)}}
+.vpop .rxi{width:110px;height:110px}
+.grid .ph .cap .rx{display:inline-flex;align-items:center;gap:2px;font-weight:700}
+.grid .ph .cap .rx .rxi{width:17px;height:17px;vertical-align:-3px}
+.grid .ph .cap .rx .rxi+.rxi,.grid .ph .cap .rx .rxi:not(:first-child){margin-inline-start:3px}
+.grid .ph .task .ic{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion: reduce){.viewer .reacts button.popme .rxi{animation:none}}
+
+/* ===== מסך הבית: מה קורה עכשיו ===== */
+.hn-card{margin:18px 0 6px;padding:18px 18px 16px;border-radius:var(--r-lg);background:linear-gradient(160deg,#fffdf9,#fdf3ea);border:1px solid var(--pill-line);box-shadow:var(--shadow-soft);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hn-card.hidden{display:none}
+.hn-card .nc-kick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--coral);letter-spacing:.01em}
+.hn-card .nc-kick::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(196,92,72,.5);animation:ncpulse 2s ease-out infinite}
+@keyframes ncpulse{0%{box-shadow:0 0 0 0 rgba(196,92,72,.45)}80%,100%{box-shadow:0 0 0 9px rgba(196,92,72,0)}}
+.hn-card .nc-title{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink);line-height:1.25}
+.hn-card .nc-sub{margin:0;color:var(--mute);font-size:15.5px;max-width:32ch}
+.hn-card .nc-go{margin-top:10px;width:100%;max-width:340px;min-height:58px;font-size:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#678b4c,#56783f);color:#fff;border:0;box-shadow:0 10px 24px rgba(90,122,66,.28)}
+.hn-card[data-act="nishmat"] .nc-go{background:linear-gradient(180deg,#c9a45c,#b18a45);box-shadow:0 10px 24px rgba(177,138,69,.3)}
+.hn-card[data-act="wishes"] .nc-go{background:linear-gradient(180deg,#d0705c,#bb5a47);box-shadow:0 10px 24px rgba(196,92,72,.28)}
+.hn-card .nc-go .ic{width:26px;height:26px;stroke-width:1.9;--icf:rgba(255,255,255,.16);margin:0}
+.hn-card.fresh{animation:ncfresh 1.4s var(--ease) 2}
+@keyframes ncfresh{0%,100%{box-shadow:var(--shadow-soft)}50%{box-shadow:0 0 0 4px rgba(201,164,92,.45),var(--shadow-soft)}}
+.hstrip{margin:14px 0 4px}
+.hstrip.hidden{display:none}
+.hstrip .hs-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:15px;color:var(--ink)}
+.hstrip .hs-head b{font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.hstrip .hs-head b .ic{color:var(--coral)}
+.hstrip .hs-head .linkbtn{font-size:14.5px;font-weight:700;color:var(--goldt);min-height:40px}
+.hstrip .hs-head .linkbtn.hidden{display:none}
+.hstrip .hs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hstrip .hs-ph{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(135deg,#efe3d2,#f6ece0);cursor:pointer}
+.hstrip .hs-ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+.hstrip .hs-ph img.ld{opacity:1}
+.hstrip .hs-ph:active{transform:scale(.97)}
+.hstrip .hs-empty{grid-column:1/-1;min-height:72px;border-radius:16px;border:1.5px dashed #e4cfb4;background:#fffdf9;color:var(--ink);font:inherit;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.hstrip .hs-empty .ic{width:24px;height:24px;color:var(--coral)}
+.h-more{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin-top:16px}
+.h-more .ic{color:var(--sage)}
+.h-more.hidden{display:none}
+body.has-top .viewer{top:var(--toph,0px)}
+/* ===== המוזיקה של השלב בנגן הלו"ז (רק המנהל) ===== */
+.mus-box{margin:12px 0 4px}
+.mus-box:empty{display:none}
+.mus-go{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:72px;padding:14px 18px;border-radius:20px;text-decoration:none;
+  color:#fff;background:linear-gradient(135deg,#d0664f,var(--coral) 55%,#a94a38);box-shadow:0 10px 26px rgba(196,92,72,.32);-webkit-tap-highlight-color:transparent}
+.mus-go .mus-ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.mus-go .mus-ico .ic{width:26px;height:26px;color:#fff;stroke-width:1.9;--icf:rgba(255,255,255,.25);margin:0}
+.mus-go .mus-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mus-go .mus-tx b{font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.mus-go .mus-tx small{font-size:13.5px;opacity:.88}
+.mus-go:active{transform:scale(.98)}
+.mus-go.fresh{animation:musGlow 1.9s ease-in-out infinite}
+.mus-go.fresh.pop{animation:musPop .6s cubic-bezier(.34,1.56,.64,1) both,musGlow 1.9s ease-in-out .6s infinite}
+.mus-go.fresh .mus-ico{animation:musBeat 1.9s ease-in-out infinite}
+.mus-go.playing{color:var(--ink);background:#fbf3ee;border:1.5px solid rgba(196,92,72,.28);box-shadow:none;min-height:60px}
+.mus-go.playing .mus-ico{background:rgba(196,92,72,.10)}
+.mus-go.playing .mus-ico .ic{color:var(--coral);--icf:rgba(196,92,72,.14)}
+.mus-go.playing .mus-tx b{font-size:18px}
+.mus-go.playing .mus-tx small{color:#7a6f68;opacity:1}
+@keyframes musPop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes musGlow{0%,100%{box-shadow:0 10px 26px rgba(196,92,72,.32),0 0 0 0 rgba(196,92,72,.45)}50%{box-shadow:0 12px 30px rgba(196,92,72,.38),0 0 0 10px rgba(196,92,72,0)}}
+@keyframes musBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.mus-none{display:flex;align-items:center;gap:6px;margin:0;color:#7a6f68;font-size:15px}
+.mus-none .ic{color:#a39a92}
+.mus-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#7a6f68}
+.mus-chip{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid rgba(196,92,72,.25);color:var(--coral);text-decoration:none;font-weight:600}
+.mus-chip .ic{width:17px;height:17px}
+.parts .pmus{display:inline-flex;align-items:center;gap:3px;color:var(--coral);opacity:.85}
+.parts .pmus .ic{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.mus-go.fresh,.mus-go.fresh.pop,.mus-go.fresh .mus-ico{animation:none}.mus-go.fresh{box-shadow:0 0 0 3px rgba(196,92,72,.35),0 10px 26px rgba(196,92,72,.32)}}
+/* ===== ספירה לאחור לחלק הבא ===== */
+.nx-cd{margin:8px 2px 0;font-size:15px;color:#6f665f;text-align:center;font-variant-numeric:tabular-nums;transition:color .6s,background-color .6s;border-radius:12px;padding:6px 10px}
+.nx-cd.hidden{display:none}
+.nx-cd.soon{color:#9a4a2c;background:#fdf0e4}
+.nx-cd.due{color:#8a5a1f;background:#fbf1dc}
+.btn.big-next.due{animation:nxBreathe 2.6s ease-in-out infinite}
+@keyframes nxBreathe{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(196,92,72,.22),0 0 0 0 rgba(201,164,92,.0)}50%{transform:scale(1.025);box-shadow:0 10px 24px rgba(196,92,72,.28),0 0 0 8px rgba(201,164,92,.22)}}
+@media (prefers-reduced-motion:reduce){.btn.big-next.due{animation:none;box-shadow:0 0 0 3px rgba(201,164,92,.55)}.nx-cd{transition:none}}
+/* ===== התראת רגע: חלונית קצרה (כ-6 שניות), פעם אחת לכל אורח ===== */
+.mpop{position:fixed;z-index:80;left:12px;right:12px;top:calc(max(var(--toph,0px),env(safe-area-inset-top)) + 10px);max-width:520px;margin:0 auto;box-sizing:border-box;
+  display:flex;align-items:center;gap:12px;padding:15px 15px 17px;padding-inline-end:46px;border-radius:20px;overflow:hidden;cursor:pointer;
+  background:#fffaf3;color:var(--ink);border:1.5px solid var(--gold);box-shadow:0 16px 40px rgba(47,43,40,.28),0 2px 6px rgba(47,43,40,.12)}
+.mpop.hidden{display:none}
+.mpop .mp-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fbeee6}
+.mpop .mp-ico .ic{width:25px;height:25px;color:var(--coral);--icf:rgba(196,92,72,.14);margin:0}
+.mpop .moment-text{flex:1 1 auto;min-width:0;font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.mpop .moment-x{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:#8a7f77;font-size:18px;padding:0;cursor:pointer}
+.mpop .moment-x .ic{width:18px;height:18px}
+.mpop .mp-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--coral));transform-origin:right center}
+.mpop.in{animation:mpIn .5s cubic-bezier(.34,1.56,.64,1) both}
+.mpop.in .mp-bar{animation:mpBar 6s linear both}
+.mpop.in .mp-ico{animation:mpRing .9s ease-in-out .35s 2}
+.mpop.out{animation:mpOut .3s ease-in both}
+@keyframes mpIn{0%{opacity:0;transform:translateY(-24px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes mpOut{to{opacity:0;transform:translateY(-14px) scale(.97)}}
+@keyframes mpBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes mpRing{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.mpop.in,.mpop.out,.mpop.in .mp-ico{animation:none}.mpop.in .mp-bar{animation:none;opacity:0}}
+
+/* ===== דפי הדפסה: דף A4 אמיתי בכל מכשיר =====
+   הדף תמיד 210×297 מ״מ, עם אותם שוליים כמו בהדפסה. במסך צר הוא מוקטן כולו (scale) לרוחב המסך,
+   ולא נשבר לרוחב של טלפון. בהדפסה הוא יוצא בדיוק דף אחד, בלי הקטנה. */
+.a4-fit{position:relative;margin:6px auto 30px;overflow:hidden}
+.a4{position:absolute;top:0;left:0;width:210mm;height:297mm;box-sizing:border-box;background:#fff;color:#2f2b28;overflow:hidden;
+  transform-origin:0 0;box-shadow:0 1px 3px rgba(60,40,20,.14),0 10px 30px rgba(60,40,20,.18);border-radius:1px}
+.a4>.hidden{display:none !important}
+/* שלט לכניסה: כל הדף, עם הפרחים בפינות הדף והקוד בגודל ההדפסה */
+.a4 #q-sign{max-width:none;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#fff;
+  padding:22mm 16mm 16mm;display:flex;flex-direction:column;justify-content:center}
+.a4 #q-sign .qr-box{box-shadow:none;border:0;padding:0;margin:8mm 0 5mm}
+.a4 #q-sign .qr-box svg{width:120mm;height:120mm}
+.a4 #q-sign .q-cap{font-size:11mm}
+.a4 #q-sign .q-cap .sprig{width:16mm;height:6.5mm}
+/* מדבקות: שוליים של 10 מ״מ, הרשת באמצע */
+.a4 #q-sheet{margin:10mm auto 0}
+/* נשמת כל חי: כל הדף, עם השוליים של הנוסח, והפרחים 4 מ״מ מקצה הנייר */
+.a4 #q-nishmat{max-width:none;width:100%;height:100%;margin:0;padding:16mm 18mm 18mm;box-shadow:none;display:flex;flex-direction:column}
+.a4 #q-nishmat .np-main{flex:0 1 auto}
+.a4 .nfl-tl{top:4mm;left:4mm}.a4 .nfl-tr{top:4mm;right:4mm}
+.a4 .nfl-bl{bottom:4mm;left:4mm}.a4 .nfl-br{bottom:4mm;right:4mm}
+.a4-zoom{display:block;margin:-18px auto 18px;color:var(--muted);font-size:13px;text-align:center}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{margin:0 !important;padding:0 !important;width:210mm;min-height:0 !important;background:#fff !important}
+  body.testing,body.has-top{padding-top:0 !important}
+  #s-qr{margin:0;padding:0}
+  .a4-fit{width:210mm !important;height:296mm !important;margin:0 !important;overflow:hidden}
+  .a4{position:relative;transform:none !important;box-shadow:none;height:296mm;break-inside:avoid;page-break-inside:avoid}
+  .a4-zoom{display:none}
+}
+
+/* ===== העלאה בשני שלבים: קודם בפיד, ואז באיכות מלאה לאלבום ===== */
+.ustrip .us-head{display:block}
+.us-h1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;line-height:1.35;color:var(--ink)}
+.us-h1 b{flex:0 0 auto;font-size:17px;color:var(--sage)}
+.us-bar{height:12px;margin:8px 0 6px;background:#efe6da;border-radius:12px;overflow:hidden}
+.us-bar i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--sage));transition:width .6s var(--ease)}
+.us-sub{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.us-sub span:last-child{font-weight:600;color:var(--ink)}
+.ustrip .us-ok{display:flex;align-items:center;gap:6px;font-size:16px}
+.utw{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;width:62px}
+.utw .ut-l{font-size:10.5px;line-height:1.15;text-align:center;color:var(--muted);white-space:normal}
+.utw .ut-l[data-st="feed"]{color:var(--goldt)}
+.utw .ut-l[data-st="ok"]{color:var(--sage);font-weight:700}
+.ustrip .ut .arc{stroke:#f3d9a0}
+.ustrip .ut .ut-feed{position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;color:var(--sage);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:all .3s var(--ease);z-index:2}
+.ustrip .ut .ut-feed .ic{position:static;width:12px;height:12px;stroke-width:3;color:var(--sage);transform:none}
+.ustrip .ut.in-feed .ut-feed{opacity:1;transform:none}
+.ustrip .ut.ok .ut-feed{opacity:0}
+.ustrip .ut:not(.ok):not(.in-feed) img{filter:brightness(.6) saturate(.7)}
+.fab .ustrip .utw{width:54px}
+/* בכל המסכים חוץ מהתמונות: עיגול קטן ושורה אחת, צף מעל הסרגל התחתון */
+.lockbar.lb{left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);
+  display:flex;align-items:center;gap:9px;padding:6px 16px 6px 7px;border-radius:999px;font-size:14px;line-height:1.3;text-align:start;cursor:pointer;
+  box-shadow:0 8px 24px rgba(47,43,40,.28);color:#fff}
+html[dir="rtl"] .lockbar.lb{padding:6px 7px 6px 16px}
+body.has-nav .lockbar.lb{bottom:calc(var(--navh) + 10px + env(safe-area-inset-bottom));border-radius:28px;padding-bottom:6px}
+.lb-ring{position:relative;flex:0 0 auto;width:36px;height:36px}
+.lb-ring svg{width:36px;height:36px;transform:rotate(-90deg)}
+.lb-ring .trk{fill:none;stroke:rgba(255,255,255,.22);stroke-width:3.2}
+.lb-ring .arc{fill:none;stroke:#f3d9a0;stroke-width:3.2;stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
+.lb-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;letter-spacing:-.2px}
+.lb-t{line-height:1.3}
+.lb-t b{white-space:nowrap}
+.lb-t b{color:#f3d9a0}
+@media (max-width:360px){.lockbar.lb{font-size:12.5px}}
+@media (prefers-reduced-motion: reduce){.us-bar i,.lb-ring .arc,.ustrip .ut .ut-feed{transition:none}}
+
+  /* ---------- כרטיס תודה מהבוקר שאחרי ---------- */
+  .ty-card{position:relative;margin:0 0 16px;padding:22px 20px 18px;border-radius:20px;
+    background:linear-gradient(160deg,#fffaf3 0%,#fbf1e4 100%);border:1px solid rgba(176,141,87,.35);
+    box-shadow:0 10px 30px rgba(120,90,50,.12);text-align:center;color:#4a3b2a;animation:tyIn .5s ease both}
+  .ty-card .ty-x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border:0;border-radius:50%;
+    background:rgba(176,141,87,.12);color:#8a6a3e;display:grid;place-items:center;cursor:pointer;padding:0}
+  .ty-card .ty-x .ic{width:18px;height:18px}
+  .ty-ico{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(176,141,87,.25);color:#b08d57}
+  .ty-ico .ic{width:28px;height:28px}
+  .ty-t{margin:0 0 6px;font-size:1.45rem;line-height:1.3;color:#6b4f2c}
+  .ty-p{margin:0 auto 12px;max-width:34em;font-size:1.02rem;line-height:1.6}
+  .ty-facts{list-style:none;margin:0 auto 12px;padding:0;display:grid;gap:8px;max-width:30em;text-align:start}
+  .ty-facts li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);border-radius:12px;padding:9px 12px;font-size:.97rem}
+  .ty-facts .ic{flex:none;width:22px;height:22px;color:#b08d57}
+  .ty-up{margin:4px auto 6px;padding:12px;border-radius:14px;background:#fff;border:1px dashed rgba(176,141,87,.6);max-width:30em}
+  .ty-up p{margin:0 0 10px;font-size:.97rem}
+  .ty-up .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:1.05rem;padding:0 22px}
+  .ty-up .btn .ic{width:20px;height:20px}
+  .ty-ok{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 6px;color:#3f7a4f;font-weight:600}
+  .ty-ok .ic{width:22px;height:22px}
+  .ty-ok span{text-align:start}
+  .ty-sign{margin:10px 0 0;font-size:.95rem;color:#8a6a3e;font-style:italic}
+  @keyframes tyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.ty-card{animation:none}}
 </style>
 
   <script>
@@ -1163,6 +1461,59 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
   <!-- קישוטי ההזמנה, מקבצי המקור של ההזמנה עצמה. נטענים פעם אחת, וכל מסך משתמש בהם דרך <use>:
        fl-corner – פינת הפרחים וענפי ההדס (אותו ציור בכל ארבע הפינות, הפינות האחרות בהיפוך ב-CSS);
        wc – הטשטוש של כתמי הצבע בפינה; fl-sprig-l / fl-sprig-r – ענפי ההדס בקו המפריד; fl-star – הכוכבון -->
+  <!-- אייקונים של הממשק: קו אחיד ועגול, בצבעי ההזמנה. במקום אימוג׳ים. -->
+  <svg class="ic-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M3.5 9A2.5 2.5 0 0 1 6 6.5h1.8l1.4-2a1.5 1.5 0 0 1 1.2-.6h3.2a1.5 1.5 0 0 1 1.2.6l1.4 2H18A2.5 2.5 0 0 1 20.5 9v8.5A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><circle cx="12" cy="13" r="3.7" style="fill:var(--icb,none)"/><circle cx="12" cy="13" r="1.3" style="fill:currentColor;stroke:none;opacity:.35"/><path d="M17.3 9.4h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M5.5 10.2V18.5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5v-8.3"/><path d="M3.5 11.5 12 4.3l8.5 7.2"/><path d="M12 17.6c-.2 0-2.6-1.4-2.6-3.1a1.4 1.4 0 0 1 2.6-.8 1.4 1.4 0 0 1 2.6.8c0 1.7-2.4 3.1-2.6 3.1z" style="fill:currentColor;stroke-width:1.2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="14" rx="2.6" style="fill:var(--icf,none)"/><path d="M7 6V5.2A1.7 1.7 0 0 1 8.7 3.5h10.1A1.7 1.7 0 0 1 20.5 5.2v9.6a1.7 1.7 0 0 1-1.7 1.7H18"/><path d="M3.4 17.4l4.1-4.3 3.4 3.4 2-2 4.6 4.6"/><circle cx="13.2" cy="10.2" r="1.4"/></symbol>
+    <symbol id="i-wish" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13.5" rx="2.6" style="fill:var(--icf,none)"/><path d="M3.7 7l6.7 5.3a2.5 2.5 0 0 0 3.2 0L20.3 7"/><path d="M12 17.4c-.2 0-2.4-1.3-2.4-2.8a1.3 1.3 0 0 1 2.4-.7 1.3 1.3 0 0 1 2.4.7c0 1.5-2.2 2.8-2.4 2.8z" style="fill:var(--ich,currentColor);stroke-width:1.1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M12 6.6C10 5.1 7 4.6 3.8 5v13.4c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6V5c-3.2-.4-6.2.1-8.2 1.6z"/><path d="M12 6.6V20"/><path d="M6.5 9.2c1.2 0 2.3.2 3.2.6M6.5 12.2c1.2 0 2.3.2 3.2.6M14.3 9.8c.9-.4 2-.6 3.2-.6M14.3 12.8c.9-.4 2-.6 3.2-.6" style="stroke-width:1.4;opacity:.7"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.8"/><path style="fill:var(--icf,none)" d="M5.5 4.5c2.4-1.4 4.6-1.4 7 0s4.6 1.4 7 0v8.6c-2.4 1.4-4.6 1.4-7 0s-4.6-1.4-7 0"/><path d="M9 4v4.3M12.5 4.5v4.3M16 5.3v4.2M5.5 8.6c2.4-1.4 4.6-1.4 7 0s4.6 1.4 7 0" style="stroke-width:1.3;opacity:.55"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6.5 5.5 12l5.5 5.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19.5V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.3 7V5.2A1.2 1.2 0 0 1 10.5 4h3a1.2 1.2 0 0 1 1.2 1.2V7"/><path style="fill:var(--icf,none)" d="M6.4 7l.9 11.3A1.9 1.9 0 0 0 9.2 20h5.6a1.9 1.9 0 0 0 1.9-1.7L17.6 7"/><path d="M10.2 11v5M13.8 11v5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 15.5V21"/><path style="fill:var(--icf,none)" d="M8.8 3.5h6.4M9.7 3.5v4.9L6.5 12.5v2.3h11v-2.3l-3.2-4.1V3.5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M4.5 19.5l.8-4L15.6 5.2a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.5 18.7z"/><path d="M13.8 7l3.2 3.2M4.5 19.5h4"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" style="fill:var(--icf,none)"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.8c0 1.8-2.4 2.2-2.4 3.7"/><path d="M12 17h.01" style="stroke-width:2.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" style="fill:var(--icf,none)"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M11 3.5l1.6 4.6a3 3 0 0 0 1.8 1.8l4.6 1.6-4.6 1.6a3 3 0 0 0-1.8 1.8L11 19.5l-1.6-4.6a3 3 0 0 0-1.8-1.8L3 11.5l4.6-1.6a3 3 0 0 0 1.8-1.8z"/><path d="M18.5 16v4M16.5 18h4" style="stroke-width:1.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M12 20s-7.8-4.6-7.8-10.3A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.8 2.5C19.8 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M5 19c-.3-8.2 4.6-13.6 14.5-14.3.6 9.7-4.6 14.7-14.5 14.3z"/><path d="M5 19c3-4 6.2-7 9.8-9.4"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 19v-2.5M9.6 19v-5.5M14.2 19v-8.5M18.8 19V7.5" style="stroke-width:2.2"/><path d="M14.2 19v-8.5M18.8 19V7.5" style="stroke-width:2.2;opacity:.3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M7.5 4h9v5.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H5a2.6 2.6 0 0 0 2.9 3.6M16.5 6H19a2.6 2.6 0 0 1-2.9 3.6M12 13.7v3M8.5 20h7M9.6 20c0-1.8 1-3.3 2.4-3.3s2.4 1.5 2.4 3.3"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><path d="M8.5 3.5l2.5 6M15.5 3.5l-2.5 6" style="opacity:.7"/><circle cx="12" cy="15" r="5.3" style="fill:var(--icm,var(--icf,none))"/><path d="M12 12.6l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z" style="stroke-width:1;fill:currentColor;opacity:.55"/></symbol>
+    <symbol id="i-camera-plus" viewBox="0 0 24 24"><g transform="translate(-1.3 5.4) scale(.8)"><path vector-effect="non-scaling-stroke" style="fill:var(--icf,none)" d="M3.5 9A2.5 2.5 0 0 1 6 6.5h1.8l1.4-2a1.5 1.5 0 0 1 1.2-.6h3.2a1.5 1.5 0 0 1 1.2.6l1.4 2H18A2.5 2.5 0 0 1 20.5 9v8.5A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><circle vector-effect="non-scaling-stroke" cx="12" cy="13" r="3.7" style="fill:var(--icb,none)"/></g><path d="M19 2.2v6.6M15.7 5.5h6.6" style="stroke-width:2.1"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2.4v11.4"/><path d="M9 9.6l10-2.4"/><circle cx="6.6" cy="17.5" r="2.5" style="fill:var(--icf,none)"/><circle cx="16.6" cy="15.2" r="2.5" style="fill:var(--icf,none)"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3" style="fill:var(--icf,none)"/><path d="M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.3V20.5M9 20.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" style="fill:var(--icf,none)"/><path d="M3.5 19.5c.4-3.3 2.6-5.3 5.5-5.3s5.1 2 5.5 5.3"/><path d="M15.4 5.6a3.1 3.1 0 0 1 0 5.9M17.3 14.4c1.9.6 3 2.4 3.2 5.1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" style="fill:var(--icf,none)"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.2v2.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.3h-4.3"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M4 10.2v3.6a1.2 1.2 0 0 0 1.2 1.2H7l8.5 4.5V4.5L7 9H5.2A1.2 1.2 0 0 0 4 10.2z"/><path d="M7.5 15.2l1 4.3M18.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M10.4 4.6a1.8 1.8 0 0 1 3.2 0l7 12.6A1.8 1.8 0 0 1 19 20H5a1.8 1.8 0 0 1-1.6-2.8z"/><path d="M12 9.5v4.2"/><path d="M12 16.6h.01" style="stroke-width:2.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M4.5 11.2c0-3.8 3.4-6.7 7.5-6.7s7.5 2.9 7.5 6.7-3.4 6.7-7.5 6.7c-1 0-1.9-.1-2.7-.4L5.2 19.5l.9-3.6c-1-1.3-1.6-2.9-1.6-4.7z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" style="fill:var(--icf,none)"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" style="fill:currentColor"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.2" style="fill:var(--icf,none)"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8.5V4h10v4.5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2.2" style="fill:var(--icf,none)"/><path style="fill:#fffdf9" d="M7 13.5h10V20H7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" style="fill:var(--icf,none)"/><path d="M10 9v6M14 9v6"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2" style="fill:var(--icf,none)"/><path d="M3.5 9h17M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.6C6.5 9 12 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.6C17.5 9 12 9 12 9z"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11"/><path style="fill:var(--icf,none)" d="M7.5 3.5c0 4.2 4.5 5.6 4.5 8.5s-4.5 4.3-4.5 8.5h9c0-4.2-4.5-5.6-4.5-8.5s4.5-4.3 4.5-8.5z"/><path d="M9.6 18.4c.8-1.2 1.6-1.7 2.4-1.7s1.6.5 2.4 1.7" style="opacity:.6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:var(--icf,none)"/><circle cx="12" cy="12" r="3.6"/><path d="M9.5 9.5 6 6M14.5 9.5 18 6M9.5 14.5 6 18M14.5 14.5 18 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path style="fill:var(--icf,none)" d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4a1 1 0 0 0-1.5.8z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" style="fill:var(--icf,none)"/><path d="M8.4 13.8a4.3 4.3 0 0 0 7.2 0"/><path d="M9.2 9.8h.01M14.8 9.8h.01" style="stroke-width:2.4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path style="fill:var(--ics,#e2bd6a)" d="M12 3.8l2.4 5 5.4.7-4 3.8 1 5.4L12 16.1l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></symbol>
+    <symbol id="i-star-o" viewBox="0 0 24 24"><path d="M12 3.8l2.4 5 5.4.7-4 3.8 1 5.4L12 16.1l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.3 3.5v5.4L5.2 17.6A1.9 1.9 0 0 0 6.9 20.5h10.2a1.9 1.9 0 0 0 1.7-2.9l-5.1-8.7V3.5"/><path style="fill:var(--icf,currentColor);opacity:.28;stroke:none" d="M7.6 15h8.8l2 3.5a1 1 0 0 1-.9 1.4H6.5a1 1 0 0 1-.9-1.4z"/></symbol>
+    <!-- תגובות: סט מעוצב משלנו, צבעוני ומלא -->
+    <symbol id="rx-heart" viewBox="0 0 32 32"><defs><linearGradient id="rxg-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef8f86"/><stop offset="1" stop-color="#c9574a"/></linearGradient></defs><path d="M16 27.2S4.2 20.3 4.2 11.9A6.3 6.3 0 0 1 16 8.4a6.3 6.3 0 0 1 11.8 3.5C27.8 20.3 16 27.2 16 27.2z" fill="url(#rxg-h)" stroke="#9e3f35" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.2 10.4a3.3 3.3 0 0 1 3.4-1.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="rx-like" viewBox="0 0 32 32"><defs><linearGradient id="rxg-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d38c"/><stop offset="1" stop-color="#d4a24e"/></linearGradient></defs><rect x="4" y="13.5" width="5.2" height="13" rx="1.6" fill="#8fae73" stroke="#56783f" stroke-width="1.3"/><path d="M11.2 14.2l4.3-8a2.4 2.4 0 0 1 4.4 1.8l-1.2 4.6h6.2a2.6 2.6 0 0 1 2.5 3.2l-2 8.6a3 3 0 0 1-2.9 2.3H11.2z" fill="url(#rxg-l)" stroke="#9a7330" stroke-width="1.3" stroke-linejoin="round"/><path d="M14.5 18.2h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+    <symbol id="rx-wow" viewBox="0 0 32 32"><defs><radialGradient id="rxg-f" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fbe6a8"/><stop offset="1" stop-color="#e5b65a"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#rxg-f)" stroke="#a9782f" stroke-width="1.3"/><path d="M9.5 10.6c1-1 2.4-1.3 3.6-.9M22.5 10.6c-1-1-2.4-1.3-3.6-.9" fill="none" stroke="#5b3b20" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11.8" cy="14" rx="1.5" ry="2" fill="#5b3b20"/><ellipse cx="20.2" cy="14" rx="1.5" ry="2" fill="#5b3b20"/><ellipse cx="16" cy="21.4" rx="2.9" ry="3.6" fill="#b3523f" stroke="#5b3b20" stroke-width="1.2"/></symbol>
+    <symbol id="rx-laugh" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="url(#rxg-f)" stroke="#a9782f" stroke-width="1.3"/><path d="M9.2 13.4c.8-1.6 3-1.6 3.8 0M19 13.4c.8-1.6 3-1.6 3.8 0" fill="none" stroke="#5b3b20" stroke-width="1.6" stroke-linecap="round"/><path d="M9.3 17.4h13.4a6.7 6.7 0 0 1-13.4 0z" fill="#b3523f" stroke="#5b3b20" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 18.4h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M6.2 15.8c-.9 1.2-1 2.6 0 3.2.9-.4 1-2 0-3.2zM25.8 15.8c.9 1.2 1 2.6 0 3.2-.9-.4-1-2 0-3.2z" fill="#8cc7e0" stroke="#4f8eaa" stroke-width=".8"/></symbol>
+  </defs></svg>
   <svg class="flora-defs" width="1" height="1" aria-hidden="true" focusable="false"><defs><filter id="wc" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="7"/></filter></defs><symbol id="fl-corner" viewBox="0 0 180 210" overflow="visible"><g fill="none"><g filter="url(#wc)" opacity=".85"><ellipse cx="16" cy="10" rx="72" ry="62" fill="#f6d4c8"/><ellipse cx="58" cy="-4" rx="54" ry="46" fill="#f3c5d0"/><ellipse cx="-2" cy="58" rx="48" ry="44" fill="#e8c8e2"/><ellipse cx="78" cy="38" rx="36" ry="30" fill="#f8e0c8"/></g><g class="myrtle"><path d="M28.0,52.0 C40.0,64.0 58.0,70.0 74.0,62.0" fill="none" stroke="#6a7a42" stroke-width="1.05" stroke-linecap="round" opacity=".9"/><g transform="translate(31.0,54.8) rotate(93.0) scale(0.75,0.75)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(31.0,54.8) rotate(-12.2) scale(0.75,-0.75)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(31.0,54.8) rotate(223.4) scale(0.59,0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(40.0,60.8) rotate(90.2) scale(0.92,0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(40.0,60.8) rotate(-35.0) scale(0.92,-0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(50.0,64.6) rotate(78.1) scale(0.92,0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(50.0,64.6) rotate(-51.4) scale(0.92,-0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(50.0,64.6) rotate(196.4) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(60.5,65.6) rotate(58.0) scale(0.92,0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(60.5,65.6) rotate(-64.2) scale(0.92,-0.92)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(60.5,65.6) rotate(179.2) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(71.1,63.3) rotate(37.4) scale(0.75,0.75)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(71.1,63.3) rotate(-80.2) scale(0.75,-0.75)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(59.3,68.6)"><ellipse cx="0" cy="-2.03" rx="1.05" ry="1.95" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(15)"/><ellipse cx="0" cy="-2.03" rx="1.05" ry="1.95" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(87)"/><ellipse cx="0" cy="-2.03" rx="1.05" ry="1.95" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(159)"/><ellipse cx="0" cy="-2.03" rx="1.05" ry="1.95" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(231)"/><ellipse cx="0" cy="-2.03" rx="1.05" ry="1.95" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(303)"/><line x1="0" y1="0" x2="1.7" y2="0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.7" cy="0.5" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="1.1" y2="1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.1" cy="1.4" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="0.1" y2="1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="0.1" cy="1.8" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="-1.0" y2="1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.0" cy="1.5" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="-1.7" y2="0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.7" cy="0.6" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="-1.7" y2="-0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.7" cy="-0.5" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="-1.1" y2="-1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.1" cy="-1.4" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="-0.1" y2="-1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="-0.1" cy="-1.8" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="1.0" y2="-1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.0" cy="-1.5" r="0.31" fill="#e8d278"/><line x1="0" y1="0" x2="1.7" y2="-0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.7" cy="-0.6" r="0.31" fill="#e8d278"/><circle r="0.66" fill="#f0d56a"/></g><path d="M70.0,48.0 C82.0,58.0 98.0,70.0 112.0,66.0" fill="none" stroke="#6a7a42" stroke-width="0.95" stroke-linecap="round" opacity=".9"/><g transform="translate(73.0,50.4) rotate(96.5) scale(0.69,0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(73.0,50.4) rotate(-18.5) scale(0.69,-0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(73.0,50.4) rotate(224.1) scale(0.54,0.54)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(84.5,58.9) rotate(91.6) scale(0.84,0.84)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(84.5,58.9) rotate(-26.3) scale(0.84,-0.84)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(97.0,65.1) rotate(73.3) scale(0.84,0.84)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(97.0,65.1) rotate(-36.1) scale(0.84,-0.84)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(97.0,65.1) rotate(205.9) scale(0.66,0.66)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(109.5,66.6) rotate(52.9) scale(0.69,0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(109.5,66.6) rotate(-70.1) scale(0.69,-0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(109.5,66.6) rotate(179.3) scale(0.54,0.54)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><path d="M32.0,92.0 C40.0,104.0 54.0,112.0 66.0,108.0" fill="none" stroke="#6a7a42" stroke-width="0.90" stroke-linecap="round" opacity=".9"/><g transform="translate(34.0,94.8) rotate(110.7) scale(0.67,0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(34.0,94.8) rotate(-7.1) scale(0.67,-0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(34.0,94.8) rotate(233.7) scale(0.52,0.52)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(42.8,103.2) rotate(89.1) scale(0.82,0.82)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(42.8,103.2) rotate(-18.7) scale(0.82,-0.82)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(53.1,108.2) rotate(76.1) scale(0.82,0.82)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(53.1,108.2) rotate(-45.8) scale(0.82,-0.82)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(53.1,108.2) rotate(197.9) scale(0.64,0.64)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(63.8,108.6) rotate(48.7) scale(0.67,0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(63.8,108.6) rotate(-72.6) scale(0.67,-0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(63.8,108.6) rotate(175.0) scale(0.52,0.52)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g></g><g transform="translate(21.6,24.9) rotate(37.5) scale(0.78,-0.78)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(21.6,24.9) rotate(273.2) scale(0.61,0.61)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(24.4,38.0) rotate(128.8) scale(0.95,0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(24.4,38.0) rotate(3.6) scale(0.95,-0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(31.7,49.1) rotate(113.4) scale(0.95,0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(31.7,49.1) rotate(-16.1) scale(0.95,-0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(31.7,49.1) rotate(231.7) scale(0.74,0.74)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(42.0,58.7) rotate(100.1) scale(0.95,0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(42.0,58.7) rotate(-22.1) scale(0.95,-0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(42.0,58.7) rotate(221.4) scale(0.74,0.74)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(53.8,67.6) rotate(94.3) scale(0.95,0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(53.8,67.6) rotate(-23.3) scale(0.95,-0.95)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(65.6,76.1) rotate(94.9) scale(0.78,0.78)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(65.6,76.1) rotate(-20.1) scale(0.78,-0.78)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(65.6,76.1) rotate(222.6) scale(0.61,0.61)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(48.0,67.1)"><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(20)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(92)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(164)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(236)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(308)"/><line x1="0" y1="0" x2="1.7" y2="0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.7" cy="0.6" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.0" y2="1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.0" cy="1.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-0.1" y2="1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="-0.1" cy="1.8" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.1" y2="1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.1" cy="1.4" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.8" y2="0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.8" cy="0.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.7" y2="-0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.7" cy="-0.6" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.0" y2="-1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.0" cy="-1.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="0.1" y2="-1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="0.1" cy="-1.8" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.1" y2="-1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.1" cy="-1.4" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.8" y2="-0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.8" cy="-0.5" r="0.32" fill="#e8d278"/><circle r="0.68" fill="#f0d56a"/></g><path d="M40.0,48.0 C62.0,42.0 86.0,58.0 98.0,78.0" fill="none" stroke="#6a7a42" stroke-width="1.00" stroke-linecap="round" opacity=".9"/><g transform="translate(44.0,47.2) rotate(50.2) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(44.0,47.2) rotate(-67.7) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(44.0,47.2) rotate(169.4) scale(0.56,0.56)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(59.0,47.8) rotate(78.9) scale(0.88,0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(59.0,47.8) rotate(-52.9) scale(0.88,-0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(73.4,53.6) rotate(80.0) scale(0.88,0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(73.4,53.6) rotate(-20.1) scale(0.88,-0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(73.4,53.6) rotate(203.1) scale(0.69,0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(86.2,63.3) rotate(96.6) scale(0.88,0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(86.2,63.3) rotate(-9.2) scale(0.88,-0.88)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(86.2,63.3) rotate(218.4) scale(0.69,0.69)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(96.5,75.6) rotate(121.4) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(96.5,75.6) rotate(-8.1) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><path d="M16.0,72.0 C10.0,96.0 28.0,118.0 48.0,128.0" fill="none" stroke="#6a7a42" stroke-width="0.95" stroke-linecap="round" opacity=".9"/><g transform="translate(15.2,76.3) rotate(158.5) scale(0.71,0.71)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(15.2,76.3) rotate(36.9) scale(0.71,-0.71)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(15.2,76.3) rotate(284.1) scale(0.55,0.55)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(16.2,91.8) rotate(135.7) scale(0.86,0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(16.2,91.8) rotate(14.4) scale(0.86,-0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(22.6,105.8) rotate(107.5) scale(0.86,0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(22.6,105.8) rotate(5.7) scale(0.86,-0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(22.6,105.8) rotate(233.2) scale(0.67,0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(32.9,117.7) rotate(105.9) scale(0.86,0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(32.9,117.7) rotate(-21.9) scale(0.86,-0.86)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(32.9,117.7) rotate(224.3) scale(0.67,0.67)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(45.6,126.7) rotate(79.4) scale(0.71,0.71)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(45.6,126.7) rotate(-21.5) scale(0.71,-0.71)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(34.6,123.0)"><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(20)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(92)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(164)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(236)"/><ellipse cx="0" cy="-2.08" rx="1.08" ry="2.0" fill="#fff" stroke="#eee4d8" stroke-width=".15" transform="rotate(308)"/><line x1="0" y1="0" x2="1.7" y2="0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.7" cy="0.6" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.0" y2="1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.0" cy="1.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-0.1" y2="1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="-0.1" cy="1.8" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.1" y2="1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.1" cy="1.4" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.8" y2="0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.8" cy="0.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.7" y2="-0.6" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.7" cy="-0.6" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="-1.0" y2="-1.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="-1.0" cy="-1.5" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="0.1" y2="-1.8" stroke="#c9b56a" stroke-width=".28"/><circle cx="0.1" cy="-1.8" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.1" y2="-1.4" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.1" cy="-1.4" r="0.32" fill="#e8d278"/><line x1="0" y1="0" x2="1.8" y2="-0.5" stroke="#c9b56a" stroke-width=".28"/><circle cx="1.8" cy="-0.5" r="0.32" fill="#e8d278"/><circle r="0.68" fill="#f0d56a"/></g><path d="M72.0,88.0 C96.0,80.0 118.0,98.0 124.0,118.0" fill="none" stroke="#6a7a42" stroke-width="0.90" stroke-linecap="round" opacity=".9"/><g transform="translate(76.3,86.8) rotate(45.9) scale(0.66,0.66)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(76.3,86.8) rotate(-69.6) scale(0.66,-0.66)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(76.3,86.8) rotate(174.6) scale(0.51,0.51)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(96.5,88.3) rotate(76.3) scale(0.80,0.80)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(96.5,88.3) rotate(-36.0) scale(0.80,-0.80)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(112.9,99.2) rotate(106.4) scale(0.80,0.80)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(112.9,99.2) rotate(-14.2) scale(0.80,-0.80)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(112.9,99.2) rotate(231.7) scale(0.62,0.62)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(123.2,115.6) rotate(126.2) scale(0.66,0.66)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(123.2,115.6) rotate(13.5) scale(0.66,-0.66)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(123.2,115.6) rotate(244.9) scale(0.51,0.51)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(36,38) rotate(-16)"><ellipse cx="2" cy="8" rx="18" ry="21" fill="#d56d6e"/><ellipse cx="-12" cy="2" rx="13" ry="18" fill="#e0877e" transform="rotate(-42)"/><ellipse cx="13" cy="2" rx="13" ry="18" fill="#eca094" transform="rotate(40)"/><ellipse cx="-7" cy="-8" rx="11" ry="15" fill="#f0b3ae" transform="rotate(-18)"/><ellipse cx="8" cy="-8" rx="11" ry="15" fill="#e39296" transform="rotate(18)"/><ellipse cx="0" cy="-2" rx="9" ry="11" fill="#f6d0c8"/><circle cx="0" cy="0" r="3.1" fill="#e8c56a"/></g><g transform="translate(86,26) rotate(22)"><ellipse cx="1" cy="6" rx="13" ry="16" fill="#e08aa0"/><ellipse cx="-9" cy="1" rx="10" ry="14" fill="#f0a8b6" transform="rotate(-40)"/><ellipse cx="10" cy="1" rx="10" ry="14" fill="#f3bdc6" transform="rotate(38)"/><ellipse cx="-4" cy="-6" rx="8" ry="12" fill="#f7cfd6" transform="rotate(-12)"/><ellipse cx="5" cy="-6" rx="8" ry="12" fill="#e89aaa" transform="rotate(14)"/><ellipse cx="0" cy="-1" rx="6.5" ry="8" fill="#fbe0e4"/><circle r="2.4" fill="#efd07a"/></g><g transform="translate(118,58) rotate(-8)"><g fill="#c5a0d2"><ellipse cx="0" cy="-8" rx="4.4" ry="8.2"/><ellipse cx="0" cy="-8" rx="4.4" ry="8.2" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.4" ry="8.2" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.4" ry="8.2" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.4" ry="8.2" transform="rotate(288)"/></g><circle r="2.5" fill="#f0d48a"/></g><g transform="translate(24,86) rotate(12)"><g fill="#b997cc"><ellipse cx="0" cy="-6.5" rx="3.6" ry="6.6"/><ellipse cx="0" cy="-6.5" rx="3.6" ry="6.6" transform="rotate(72)"/><ellipse cx="0" cy="-6.5" rx="3.6" ry="6.6" transform="rotate(144)"/><ellipse cx="0" cy="-6.5" rx="3.6" ry="6.6" transform="rotate(216)"/><ellipse cx="0" cy="-6.5" rx="3.6" ry="6.6" transform="rotate(288)"/></g><circle r="2" fill="#efd07a"/></g><g transform="translate(104,96) rotate(28)"><ellipse cx="0" cy="3" rx="8" ry="10" fill="#e89b7a"/><ellipse cx="-6" cy="0" rx="6" ry="9" fill="#f0b49a" transform="rotate(-36)"/><ellipse cx="6" cy="0" rx="6" ry="9" fill="#f6c8b0" transform="rotate(36)"/><ellipse cx="0" cy="-3" rx="5" ry="7" fill="#f8d8c8"/><circle r="1.8" fill="#e8c56a"/></g><g fill="#c9a45c"><circle cx="132" cy="28" r="1.5"/><circle cx="148" cy="52" r="1.15"/><circle cx="122" cy="86" r="1.25"/><circle cx="60" cy="8" r="1.1"/><circle cx="152" cy="80" r="0.9"/><circle cx="10" cy="128" r="1.2"/><circle cx="72" cy="148" r="1.05"/><circle cx="138" cy="118" r="1.15"/><circle cx="46" cy="154" r="0.85"/></g><g fill="#d4b56a" opacity=".85"><circle cx="96" cy="8" r="0.8"/><circle cx="160" cy="36" r="0.7"/><circle cx="8" cy="48" r="0.75"/></g></g></symbol><symbol id="fl-sprig-l" viewBox="0 0 54 22" overflow="visible"><path d="M52.0,12.0 C38.0,6.0 20.0,16.0 2.0,11.0" fill="none" stroke="#6a7a42" stroke-width="0.85" stroke-linecap="round" opacity=".9"/><g transform="translate(49.4,11.1) rotate(-98.4) scale(0.59,0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(49.4,11.1) rotate(-229.3) scale(0.59,-0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(49.4,11.1) rotate(8.3) scale(0.46,0.46)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(39.1,10.1) rotate(231.7) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(39.1,10.1) rotate(124.0) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(28.0,11.2) rotate(228.0) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(28.0,11.2) rotate(116.9) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(28.0,11.2) rotate(359.4) scale(0.56,0.56)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(16.2,12.4) rotate(241.0) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(16.2,12.4) rotate(114.1) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(16.2,12.4) rotate(357.3) scale(0.56,0.56)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(4.2,11.5) rotate(-111.4) scale(0.59,0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(4.2,11.5) rotate(-224.4) scale(0.59,-0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g></symbol><symbol id="fl-sprig-r" viewBox="0 0 54 22" overflow="visible"><path d="M2.0,12.0 C16.0,6.0 34.0,16.0 52.0,11.0" fill="none" stroke="#6a7a42" stroke-width="0.85" stroke-linecap="round" opacity=".9"/><g transform="translate(4.6,11.1) rotate(39.0) scale(0.59,0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(4.6,11.1) rotate(-71.3) scale(0.59,-0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(4.6,11.1) rotate(158.3) scale(0.46,0.46)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(14.9,10.1) rotate(52.8) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(14.9,10.1) rotate(-48.4) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(26.0,11.2) rotate(58.5) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(26.0,11.2) rotate(-43.4) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#9aab68" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(26.0,11.2) rotate(188.6) scale(0.56,0.56)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(37.8,12.4) rotate(61.4) scale(0.72,0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#4a6b38"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(37.8,12.4) rotate(-56.4) scale(0.72,-0.72)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#6b8c4e" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(37.8,12.4) rotate(176.6) scale(0.56,0.56)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#3d5c32"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(49.8,11.5) rotate(43.9) scale(0.59,0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#7a8b4a" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g><g transform="translate(49.8,11.5) rotate(-68.0) scale(0.59,-0.59)"><path d="M0,0 C1.1,-2.7 4.3,-3.3 8.4,0 C4.3,3.3 1.1,2.7 0,0Z" fill="#5a7a42"/><path d="M0.5,-0.25 C1.6,-2.1 4.0,-2.4 7.1,0 C4.0,1.6 1.6,1.2 0.5,0.05Z" fill="#5a7a42" opacity=".9"/><path d="M1.3,-0.55 C3.2,-2.0 5.2,-1.4 7.0,-0.2" fill="none" stroke="#8fa05a" stroke-width=".55" stroke-linecap="round" opacity=".7"/></g></symbol><symbol id="fl-star" viewBox="-10 -10 20 20"><path fill="currentColor" d="M0-9L2.1-2.1 9 0 2.1 2.1 0 9-2.1 2.1-9 0-2.1-2.1Z"/></symbol></svg>
   <!-- שפה וגודל טקסט: למעלה בכל מסך (ה-QR להדפסה בלי זה) -->
   <div class="uibar no-print" id="uibar">
@@ -1175,17 +1526,26 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <button type="button" id="ui-bigger" aria-label="הגדלת טקסט" data-fr-aria="Agrandir le texte" data-fr="A+">א+</button>
     </div>
   </div>
-  <div class="test-banner hidden" id="test-banner" role="status" data-fr="🧪 Mode test · ce qui est envoyé maintenant est un essai">🧪 מצב בדיקה · מה שעולה עכשיו הוא לניסיון</div>
-  <!-- התראת רגע מהמארחים ("📸 עוד דקה עוגה!") – מופיעה אצל כל מי שהדף פתוח אצלו, כמה דקות -->
-  <div class="moment hidden" id="moment" role="alert">
+    <!-- פסים בראש המסך: מצב בדיקה, חיבור חלש, התראה מהמארחים. כולם בתוך מיכל אחד, אחד מתחת לשני, ואף אחד לא מסתיר את השני -->
+  <div class="topstack no-print" id="topstack">
+    <div class="test-banner hidden" id="test-banner" role="status" data-fr="🧪 Mode test · ce qui est envoyé maintenant est un essai">🧪 מצב בדיקה · מה שעולה עכשיו הוא לניסיון</div>
+    <div class="netbar hidden" id="netbar" role="status"></div>
+  </div>
+
+  <!-- התראת רגע מהמארחים ("📸 עוד דקה עוגה!"): חלונית קצרה שקופצת פעם אחת אצל כל אורח, ונעלמת לבד אחרי כ-6 שניות או בלחיצה -->
+  <div class="mpop hidden no-print" id="moment" role="alert">
+    <span class="mp-ico" aria-hidden="true">📣</span>
     <span class="moment-text" id="moment-text"></span>
-    <button class="moment-x" id="moment-x" aria-label="סגירה" data-fr-aria="Fermer">✕</button>
+    <button class="moment-x" id="moment-x" type="button" aria-label="סגירה" data-fr-aria="Fermer">✕</button>
+    <span class="mp-bar" aria-hidden="true"></span>
   </div>
 
   <!-- מסך בית -->
   <section id="s-home" class="hidden">
     <div class="wrap">
       <!-- הבית הוא דף ההזמנה עצמו: נייר, פרחים בארבע הפינות, "הדס" בזהב-ורוד, קו הדס עם כוכבון, וחתימת המשפחה -->
+      <!-- מהבוקר שאחרי: כרטיס תודה אישי (מה עשית בערב, והשלמת העלאות שנתקעו בטלפון הזה) -->
+      <div class="ty-card hidden" id="h-thanks" role="region" aria-label="תודה" data-fr-aria="Merci"></div>
       <div class="invite" id="h-invite">
         <div class="flora" aria-hidden="true"><svg class="fl fl-tl" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-tr" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-bl" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-br" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg></div>
         <div class="content">
@@ -1201,21 +1561,19 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
             <span id="h-who-name"></span>
             <button class="linkbtn" id="h-switch" data-fr="Ce n'est pas moi / Se déconnecter">זה לא אני / התנתקות</button>
           </div>
-          <div class="menu" id="h-menu">
-            <button class="tile" data-go="photos" data-key="photos">
-              <div class="ico">📷</div>
-              <div><b data-fr="Photos de la soirée">תמונות מהערב</b><span data-fr="On partage, on regarde, on réagit">מעלים, רואים ומגיבים</span></div>
-            </button>
-            <button class="tile" data-go="nishmat" data-key="nishmat">
-              <div class="ico">📜</div>
-              <div><b data-fr="Nichmat kol 'haï">נשמת כל חי</b><span data-fr="Tous ensemble, chacun sur son téléphone">אומרים יחד, כל אחד מהטלפון שלו</span></div>
-            </button>
-            <button class="tile" data-go="wishes" data-key="wishes">
-              <div class="ico">💌</div>
-              <div><b data-fr="Un vœu pour Hadas">ברכה להדס</b><span data-fr="Il sera ouvert le jour de sa bat-mitsva">תיפתח ביום בת המצווה שלה</span></div>
-            </button>
+          <!-- מה קורה עכשיו באולם, ופעולה אחת שמתאימה לרגע. שאר המסכים נמצאים בסרגל התחתון, אז אין כאן רשימה כפולה -->
+          <div class="hn-card" id="hn-card" aria-live="polite">
+            <div class="nc-kick" id="hn-kick"></div>
+            <b class="nc-title" id="hn-title"></b>
+            <p class="nc-sub" id="hn-sub"></p>
+            <button class="btn nc-go" id="hn-go" type="button"></button>
           </div>
-          <p class="hint" id="h-more" style="text-align:center;margin-top:18px" data-fr="D'autres surprises s'ouvriront ici pendant la soirée ✨">עוד דברים ייפתחו כאן במהלך הערב ✨</p>
+          <!-- התמונות האחרונות מהערב: לחיצה פותחת את התמונה -->
+          <div class="hstrip hidden" id="h-strip">
+            <div class="hs-head"><b id="h-strip-n"></b><button class="linkbtn" id="h-strip-all" type="button" data-go="photos" data-fr="Toutes les photos">לכל התמונות</button></div>
+            <div class="hs-row" id="h-strip-row"></div>
+          </div>
+          <p class="hint h-more" id="h-more" data-fr="🌿 D'autres surprises s'ouvriront ici pendant la soirée">🌿 עוד דברים ייפתחו כאן במהלך הערב</p>
           <div class="sign" id="h-foot">
             <div class="rule2" aria-hidden="true"><i></i><svg class="star" viewBox="-10 -10 20 20" focusable="false"><use href="#fl-star" xlink:href="#fl-star"/></svg><i></i></div>
             <p class="fam signature" id="h-sign"></p>
@@ -1234,7 +1592,7 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
             <div class="atabs-row">
               <button type="button" role="tab" data-tab="parts"><span aria-hidden="true">🎬</span> נגן לו״ז</button>
               <button type="button" role="tab" data-tab="opts"><span aria-hidden="true">⚙️</span> אפשרויות</button>
-              <button type="button" role="tab" data-tab="race"><span aria-hidden="true">🏁</span> המירוץ לאלבום</button>
+              <button type="button" role="tab" data-tab="race"><span aria-hidden="true">🏁</span> משחק האלבום</button>
             </div>
           </div>
           <div class="atabs-grp quiet">
@@ -1256,7 +1614,11 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
             <p class="now-open" id="h-now-open"></p>
             <button class="btn secondary hidden" id="h-now-act"></button>
           </div>
+          <!-- המוזיקה של השלב: כפתור גדול שפותח את הפלייליסט באפליקציית ספוטיפיי. נבנה ב-App.html -->
+          <div class="mus-box" id="h-music" aria-live="polite"></div>
           <button class="btn big-next" id="h-part-next">▶ להתחיל</button>
+          <!-- ספירה לאחור לשעה המתוכננת של החלק הבא (שורה part_plan). אף פעם לא עוברים לבד -->
+          <p class="nx-cd hidden" id="h-next-cd"></p>
           <label class="chk"><input type="checkbox" id="h-part-alert" checked> לשלוח התראה לכולם כשעוברים לחלק הבא</label>
           <p class="hint alert-prev" id="h-part-alert-txt"></p>
           <div class="parts-head"><b>כל חלקי הערב</b><button class="linkbtn hidden" id="h-part-back">↩ חזרה לחלק הקודם</button></div>
@@ -1279,7 +1641,7 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
           <p class="hint hidden" id="h-moment-simple">🛟 מצב פשוט פועל, אז התראות הרגע כבויות. כשמכבים אותו, אפשר לשלוח שוב.</p>
           <div class="moment-ctl" id="h-moment-ctl">
             <b>📣 התראה לכולם</b>
-            <p class="hint" style="margin-top:2px">כרטיס בולט ורטט קטן אצל כל מי שהדף פתוח אצלו, ל-5 דקות. אין התראה בטלפון כשהדף סגור, אז כדאי גם להכריז בקול.</p>
+            <p class="hint" style="margin-top:2px">חלונית קצרה ורטט קטן אצל כל מי שהדף פתוח אצלו. כל אורח רואה אותה פעם אחת, כ-6 שניות, והיא נעלמת לבד. מי שפותח את הדף ב-5 הדקות הבאות יראה אותה גם. אין התראה בטלפון כשהדף סגור, אז כדאי גם להכריז בקול.</p>
             <label class="preset-lbl" for="h-moment-preset">הודעה מוכנה</label>
             <select id="h-moment-preset"><option value="">בחרו הודעה מוכנה, או כתבו משלכם למטה</option></select>
             <input id="h-moment-in" maxlength="80" placeholder="או כתבו הודעה משלכם" aria-label="ההודעה">
@@ -1290,13 +1652,13 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
           <p class="hint">את הקריאה המשותפת של "נשמת כל חי" מדליקים מתוך המסך שלה, ושם אפשר גם להעביר את ההובלה לאורח.</p>
         </div>
 
-        <!-- ===== המירוץ לאלבום ===== -->
+        <!-- ===== משחק האלבום ===== -->
         <div class="apane" role="tabpanel" data-pane="race">
           <div class="race-head">
-            <div class="race-top"><b class="race-title">🏁 המירוץ לאלבום</b><span class="race-stats" id="h-race-stats"></span></div>
+            <div class="race-top"><b class="race-title">🏁 משחק האלבום</b><span class="race-stats" id="h-race-stats"></span></div>
             <p class="hint hidden" id="h-race-simple">🛟 מצב פשוט פועל, אז המשחק כבוי אצל כולם. כשמכבים את המצב הפשוט (בטאב "אפשרויות"), הכול חוזר.</p>
             <div id="h-game"></div>
-            <p class="hint hidden" id="h-race-off">כשהמירוץ פועל, יופיעו כאן הצוותים, לוח המשימות, כל המשימות, והתמונות לבדיקה.</p>
+            <p class="hint hidden" id="h-race-off">כשהמשחק פועל, יופיעו כאן הצוותים, לוח המשימות, כל המשימות, והתמונות לבדיקה.</p>
             <div class="hidden" id="h-race-on">
               <p class="race-clock" id="h-race-clock"></p>
               <div class="quick" id="h-quick" aria-label="הכרזה מהירה"></div>
@@ -1305,7 +1667,7 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
           </div>
           <div class="undo-bar hidden" id="h-undo" role="status"><span id="h-undo-txt"></span><button class="linkbtn" id="h-undo-btn">↩ לבטל</button></div>
           <div class="hidden" id="h-race-body">
-            <div class="rtabs" id="h-rtabs" role="tablist" aria-label="המירוץ לאלבום">
+            <div class="rtabs" id="h-rtabs" role="tablist" aria-label="משחק האלבום">
               <button type="button" role="tab" data-rtab="board">⭐ לוח משימות</button>
               <button type="button" role="tab" data-rtab="teams">👥 צוותים</button>
               <button type="button" role="tab" data-rtab="all">📋 כל המשימות</button>
@@ -1351,7 +1713,7 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
             </div>
           </div>
           <div id="h-big-set"></div>
-          <p class="hint" style="margin-top:0">📺 "מסך גדול" מציג את המירוץ לאלבום (מקומות, כוכבים ומה צולם) בגדול, למחשב שמחובר למקרן או לטלוויזיה באולם. האורחים לא רואים אותו בטלפונים. בלי מקרן, משאירים כבוי והכפתור לא מופיע.</p>
+          <p class="hint" style="margin-top:0">📺 "מסך גדול" מציג את משחק האלבום (מקומות, כוכבים ומה צולם) בגדול, למחשב שמחובר למקרן או לטלוויזיה באולם. האורחים לא רואים אותו בטלפונים. בלי מקרן, משאירים כבוי והכפתור לא מופיע.</p>
           <div id="h-test"></div>
           <p class="hint">במצב בדיקה היום נחשב יום האירוע, והערב "מתחיל" ברגע שמדליקים: תמונה ישנה לא עולה, ומשימה נספרת רק מתמונה שצולמה מעכשיו. זה חל על כולם, גם עליך. כולם רואים למעלה פס "מצב בדיקה". נכבה לבד ב-18:00 ביום האירוע.</p>
           <button class="btn danger" id="h-clean" style="margin-top:6px">🧹 לנקות את נתוני הבדיקה</button>
@@ -1379,8 +1741,8 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
     </div>
   </section>
 
-  <!-- מסך גדול למירוץ (למקרן או למחשב באולם). רק המנהל פותח -->
-  <div class="bigscreen hidden" id="h-bigscreen" role="dialog" aria-modal="true" aria-label="המירוץ לאלבום – מסך גדול">
+  <!-- מסך גדול למשחק (למקרן או למחשב באולם). רק המנהל פותח -->
+  <div class="bigscreen hidden" id="h-bigscreen" role="dialog" aria-modal="true" aria-label="משחק האלבום – מסך גדול">
     <button class="big-x" id="h-big-x" aria-label="לסגור">✕</button>
     <div class="big-in" id="h-big-in"></div>
   </div>
@@ -1518,16 +1880,28 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <!-- מוסתר בעין אבל לא display:none, כי באייפון בחירת קבצים מתוך שדה מוסתר לגמרי לא תמיד נפתחת -->
       <input id="p-file" type="file" accept="image/*" multiple class="file-in" tabindex="-1" aria-hidden="true">
       <input id="p-cam" type="file" accept="image/*" capture="environment" class="file-in" tabindex="-1" aria-hidden="true">
-      <button class="btn upload" id="p-pick" data-fr="📷 Partager des photos">📷 העלאת תמונות</button>
       <div class="status" id="p-status"></div>
-      <div class="ustrip hidden" id="p-ustrip" aria-live="polite"></div>
+    </div>
+    <!-- משחק האלבום: שאלה אחת, בפעם הראשונה שנכנסים לתמונות. כרטיס בתוך המסך, לא חלון שחוסם. ברירת המחדל היא רק לצלם בכיף -->
+    <div class="race-inline hidden" id="p-race-ask" role="group" aria-labelledby="pra-title">
+      <div class="pra-head">
+        <span class="pra-ico" aria-hidden="true">🏁</span>
+        <div class="pra-txt">
+          <b id="pra-title" data-fr="Envie de rejoindre le jeu de l’album ?">רוצים להצטרף למשחק האלבום?</b>
+          <span data-fr="De petits défis photo en équipe, pour ceux qui en ont envie. Sinon, prenez simplement des photos : chacune entre dans l’album de Hadas 💛">משימות צילום קטנות בצוות, למי שבא לו. ומי שלא, פשוט מצלם בכיף, וכל תמונה נכנסת לאלבום של הדס 💛</span>
+        </div>
+      </div>
+      <div class="pra-btns">
+        <button class="btn" id="pra-in" data-fr="Je participe 📸">אני בפנים 📸</button>
+        <button class="btn secondary" id="pra-out" data-fr="Juste pour le plaisir">רק מצלם בכיף</button>
+      </div>
+      <p class="pra-note" data-fr="Vous pourrez changer d’avis à tout moment.">אפשר לשנות את הבחירה בכל רגע.</p>
     </div>
     <!-- משחק הצילום (רק כשהמנהל מדליק). התוכן נבנה ב-App.html -->
     <div class="winners hidden" id="p-winners"></div>
     <div class="game hidden" id="p-game" aria-live="polite"></div>
     <p class="top-hint hidden" id="p-top-hint" data-fr="🏆 Les trois photos qui recevront le plus de réactions montent en haut de la page, avec un cadre or, argent et bronze.">🏆 שלוש התמונות שיקבלו הכי הרבה תגובות עולות לראש הדף, עם מסגרת זהב, כסף וארד.</p>
     <div class="grid" id="p-grid"></div>
-    <div class="race-join-wrap"><button class="linkbtn hidden" id="p-race-join" data-fr="🏁 Rejoindre la course à l’album">🏁 להצטרף למירוץ לאלבום</button></div>
   </section>
 
   <!-- אורח שחוזר לדף ויש לו תמונות שעוד לא סיימו לעלות (למשל למחרת בבית) -->
@@ -1579,6 +1953,8 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <button class="btn" style="max-width:260px" onclick="window.print()">הדפסה</button>
     </div>
 
+    <!-- דף A4 אמיתי (210×297 מ״מ). במסך הוא מוקטן לרוחב המכשיר, ובהדפסה יוצא בדיוק דף אחד -->
+    <div class="a4-fit" id="q-fit"><div class="a4" id="q-a4">
     <div class="qr-page invite" id="q-sign">
       <div class="flora" aria-hidden="true"><svg class="fl fl-tl" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-tr" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-bl" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg><svg class="fl fl-br" viewBox="0 0 180 210" focusable="false"><use href="#fl-corner" xlink:href="#fl-corner"/></svg></div>
       <div class="content">
@@ -1606,6 +1982,8 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <div class="np-main" id="q-n-text"></div>
       <footer class="np-foot"><div class="np-rule short" aria-hidden="true"><i></i><svg class="np-star" viewBox="-10 -10 20 20" focusable="false"><use href="#fl-star" xlink:href="#fl-star"/></svg><i></i></div><p class="np-fam" id="q-n-sign"></p></footer>
     </div>
+    </div></div>
+    <p class="a4-zoom no-print hidden" id="q-zoom">זו תצוגה מוקטנת של דף A4 שלם. אפשר להגדיל באצבעות כדי לראות פרטים.</p>
   </section>
 
   <!-- צפייה בתמונה -->
@@ -1617,7 +1995,7 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <button class="nav next" id="v-next" aria-label="הבאה" data-fr-aria="Suivante" data-fr="›">‹</button>
     </div>
     <div class="vcap" id="v-cap">
-      <span class="vcap-text" id="v-cap-text"></span>
+      <span class="vcap-text" id="v-cap-text" data-ugc></span>
       <button class="linkbtn hidden" id="v-cap-edit">✏ להוסיף כיתוב</button>
       <form class="vcap-form hidden" id="v-cap-form">
         <input id="v-cap-in" maxlength="80" placeholder="משפט קצר על התמונה (לא חובה)" data-fr-ph="Une petite phrase sur la photo (facultatif)" autocomplete="off">
@@ -1665,11 +2043,11 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
       <button class="btn secondary" id="qa-anyway" data-fr="La partager quand même">להעלות בכל זאת</button>
     </div>
   </div>
-  <!-- המירוץ לאלבום: שאלה אחת בכניסה. ברירת המחדל היא רק לצלם בכיף -->
+  <!-- משחק האלבום: אותה שאלה כחלון, רק כשהאורח לוחץ בעצמו על "להצטרף למשחק" -->
   <div class="tips hidden" id="race-ask" role="dialog" aria-modal="true" aria-labelledby="ra-title">
     <div class="tips-card race-card">
       <div class="ra-ico" aria-hidden="true">🏁</div>
-      <h2 id="ra-title" data-fr="Envie de rejoindre la course à l’album ?">רוצים להצטרף למירוץ לאלבום?</h2>
+      <h2 id="ra-title" data-fr="Envie de rejoindre le jeu de l’album ?">רוצים להצטרף למשחק האלבום?</h2>
       <p data-fr="De petits défis photo en équipe, pour ceux qui en ont envie. Sinon, prenez simplement des photos quand vous voulez : chaque photo entre dans l’album de Hadas 💛">משימות צילום קטנות בצוות, למי שבא לו. ומי שלא, פשוט מצלם מתי שבא לו, וכל תמונה נכנסת לאלבום של הדס 💛</p>
       <button class="btn" id="ra-in" data-fr="Je participe 📸">אני בפנים 📸</button>
       <button class="btn secondary" id="ra-out" data-fr="Je photographie juste pour le plaisir">אני רק מצלם בכיף</button>
@@ -1691,18 +2069,26 @@ input[type=text]:focus,input[type=tel]:focus,input:not([type]):focus,textarea:fo
   <button class="newpill hidden" id="newpill" type="button"></button>
 
   <!-- חיבור איטי: פס עדין במקום הודעת שגיאה -->
-  <div class="netbar hidden" id="netbar" role="status"></div>
 
   <!-- סרגל ניווט קבוע בתחתית, כמו באפליקציה -->
+  <!-- הכפתור הצף: צמוד לאצבע, מעל הסרגל התחתון. הפיד נגלל מתחתיו עם דהייה רכה. המשחק יושב לידו בקטן -->
+  <div class="fab no-print" id="p-fab">
+    <div class="ustrip hidden" id="p-ustrip" aria-live="polite"></div>
+    <div class="fab-row">
+      <button class="btn upload" id="p-pick" data-fr="➕ Ajouter une photo">➕ להוסיף תמונה</button>
+      <button class="race-pill hidden" id="p-race-join" type="button"><span data-fr="🏁 Le jeu">🏁 למשחק</span></button>
+      <button class="race-pill now hidden" id="p-race-now" type="button"></button>
+    </div>
+  </div>
   <nav class="bnav hidden no-print" id="bnav" aria-label="ניווט" data-fr-aria="Navigation">
     <button type="button" data-nav="home"><span class="bi" aria-hidden="true">🏠</span><span class="bl" data-fr="Accueil">בית</span></button>
-    <button type="button" data-nav="photos"><span class="bi" aria-hidden="true">📷</span><span class="bl" data-fr="Photos">תמונות</span></button>
+    <button type="button" data-nav="photos"><span class="bi" aria-hidden="true">🖼</span><span class="bl" data-fr="Photos">תמונות</span></button>
     <button type="button" data-nav="wishes"><span class="bi" aria-hidden="true">💌</span><span class="bl" data-fr="Vœu">ברכה</span></button>
     <button type="button" data-nav="nishmat"><span class="bi" aria-hidden="true">📜</span><span class="bl" data-fr="Nichmat">נשמת</span></button>
   </nav>
 
   <!-- פס שמופיע בכל מסך כל עוד יש תמונות שעולות -->
-  <div class="lockbar hidden" id="lockbar"></div>
+  <div class="lockbar lb hidden no-print" id="lockbar" role="button" tabindex="0"></div>
 
   <script>
 window.__hodayaStart = function () {
@@ -1783,9 +2169,33 @@ window.__hodayaStart = function () {
     var on = netSlowN > 0 || navigator.onLine === false;
     if (on) { clearTimeout(netHideT); netHideT = null; if (bar.classList.contains('hidden')) netShownAt = Date.now(); bar.textContent = netText(); bar.classList.remove('hidden'); }
     else if (!bar.classList.contains('hidden') && !netHideT) {
-      netHideT = setTimeout(function () { netHideT = null; if (netSlowN <= 0 && navigator.onLine !== false) bar.classList.add('hidden'); }, Math.max(1200, 3000 - (Date.now() - netShownAt)));
+      netHideT = setTimeout(function () { netHideT = null; if (netSlowN <= 0 && navigator.onLine !== false) bar.classList.add('hidden'); layoutTop(); }, Math.max(1200, 3000 - (Date.now() - netShownAt)));
     }
+    layoutTop();
   }
+  // ---------- פסים בראש המסך ----------
+  // כל הפסים (מצב בדיקה, חיבור חלש, התראה מהמארחים) יושבים במיכל אחד, אחד מתחת לשני.
+  // הגובה של המיכל נשמר במשתנה --toph, והדף, הכותרת הדביקה ובועת "תמונות חדשות" יורדים בהתאם.
+  // רק הפס העליון מקבל את המרווח של האייפון (השעון והסוללה).
+  function layoutTop() {
+    var st = $('topstack'); if (!st) return;
+    var kids = Array.prototype.filter.call(st.children, function (c) { return !c.classList.contains('hidden'); });
+    Array.prototype.forEach.call(st.children, function (c) { c.classList.toggle('tfirst', c === kids[0]); });
+    var h = kids.length ? Math.ceil(st.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--toph', h + 'px');
+    document.body.classList.toggle('has-top', h > 0);
+  }
+  // גובה הכפתור הצף במסך התמונות, כדי שהפיד וההודעות לא יוסתרו מתחתיו
+  function layoutFab() {
+    var f = $('p-fab'); if (!f) return;
+    var h = Math.ceil(f.getBoundingClientRect().height);
+    if (h) document.documentElement.style.setProperty('--fabh', h + 'px');
+  }
+  try {
+    var layoutRO = new ResizeObserver(function () { layoutTop(); layoutFab(); });
+    layoutRO.observe($('topstack')); layoutRO.observe($('p-fab'));
+  } catch (e) { }
+  window.addEventListener('resize', function () { layoutTop(); layoutFab(); });
   function netSlow(d) { netSlowN = Math.max(0, netSlowN + d); renderNet(); }
   function netOk() { if (netSlowN > 0) { netSlowN = 0; } renderNet(); }
   window.addEventListener('online', renderNet); window.addEventListener('offline', renderNet);
@@ -1846,6 +2256,77 @@ window.__hodayaStart = function () {
     setTimeout(done, 30000);
   }
 
+  // ---------- אייקונים משלנו במקום אימוג׳ים ----------
+  // כל אימוג׳י של הממשק (בכפתורים, בהודעות, בכותרות) מוחלף באייקון קווי מהסט שבראש הדף, בצבעי ההזמנה.
+  // האימוג׳י נשאר בתוך האייקון כתיאור נסתר, כך שהטקסט של האלמנט לא משתנה (חשוב למעבר שפה ולבדיקות).
+  // תוכן שאורחים כתבו (ברכות, כיתובים, שמות) מסומן data-ugc ונשאר כמו שהוא, עם האימוג׳ים שלהם.
+  var ICONS = {
+    '📷': 'camera', '📸': 'camera', '🏁': 'flag', '✕': 'x', '✖': 'x', '✗': 'x', '❌': 'x',
+    '📜': 'book', '📖': 'book', '📚': 'book', '🤔': 'question', '🎤': 'mic', '🏆': 'trophy',
+    '🎉': 'sparkle', '🎊': 'sparkle', '✨': 'sparkle', '💪': 'sparkle', '💌': 'wish', '🖨': 'printer',
+    '📺': 'screen', '🔄': 'refresh', '↻': 'refresh', '✏': 'pencil', '🗑': 'trash', '📌': 'pin',
+    '🏠': 'home', '📣': 'megaphone', '👥': 'users', '👫': 'users', '✅': 'check-c', '✓': 'check',
+    '👌': 'check', '⏳': 'hourglass', '🔒': 'lock', '🖼': 'image', '⬆': 'up', '🎯': 'target',
+    '📶': 'signal', '🐢': 'signal', '⚠': 'alert', '💬': 'chat', '🌿': 'leaf', '💛': 'heart', '🙏': 'heart',
+    '🛟': 'help', '🧪': 'flask', '⏸': 'pause', '😴': 'pause', '▶': 'play', '🎬': 'play', '😊': 'smile', '😉': 'smile',
+    '😄': 'smile', '➕': 'camera-plus', '🎵': 'music', '🎶': 'music', '⭐': 'star', '☆': 'star-o', '🥇': 'medal m1', '🥈': 'medal m2', '🥉': 'medal m3',
+    '❤': 'rx:heart', '👍': 'rx:like', '😮': 'rx:wow', '😂': 'rx:laugh'
+  };
+  var ICON_RE = new RegExp('(' + Object.keys(ICONS).join('|') + ')\\uFE0F?', 'g');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  // אייקון אחד כאלמנט: <svg class="ic"><desc>📷</desc><use href="#i-camera"/></svg>
+  function iconEl(name, label) {
+    var rx = name.indexOf('rx:') === 0, parts = (rx ? name.slice(3) : name).split(' ');
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('class', (rx ? 'rxi rx-' : 'ic ic-') + parts[0] + (parts[1] ? ' ' + parts[1] : ''));
+    s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
+    s.setAttribute('viewBox', rx ? '0 0 32 32' : '0 0 24 24');
+    if (label) { var d = document.createElementNS(SVGNS, 'desc'); d.textContent = label; s.appendChild(d); }
+    var u = document.createElementNS(SVGNS, 'use');
+    u.setAttribute('href', '#' + (rx ? 'rx-' : 'i-') + parts[0]);
+    s.appendChild(u);
+    return s;
+  }
+  // HTML של אייקון, לשימוש בתוך innerHTML
+  function icon(name, label) { var d = document.createElement('div'); d.appendChild(iconEl(name, label)); return d.innerHTML; }
+  var ICON_SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, TITLE: 1, NOSCRIPT: 1 };
+  function iconSkip(p) {
+    for (; p && p.nodeType === 1; p = p.parentNode) {
+      if (ICON_SKIP[p.nodeName] || p.namespaceURI === SVGNS || p.hasAttribute('data-ugc') || p.hasAttribute('data-noicon')) return true;
+    }
+    return false;
+  }
+  function iconText(t) {
+    ICON_RE.lastIndex = 0; var v = t.nodeValue; if (!v || !ICON_RE.test(v)) return; ICON_RE.lastIndex = 0;
+    if (iconSkip(t.parentNode)) return;
+    var frag = document.createDocumentFragment(), last = 0, m;
+    while ((m = ICON_RE.exec(v))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+      frag.appendChild(iconEl(ICONS[m[1]], m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  }
+  function iconScan(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return iconText(root);
+    if (root.nodeType !== 1 || iconSkip(root)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) { ICON_RE.lastIndex = 0; if (ICON_RE.test(n.nodeValue)) list.push(n); }
+    ICON_RE.lastIndex = 0;
+    list.forEach(iconText);
+  }
+  iconScan(document.body);
+  try {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') return iconText(m.target);
+        for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].parentNode) iconScan(m.addedNodes[i]);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) { }
+
   /*
    * הודעה קצרה על המסך: כרטיס גדול וברור בתחתית, עם אייקון. האימוג׳י שבתחילת ההודעה הופך לאייקון.
    * הודעה ארוכה נשארת יותר זמן, ולחיצה עליה סוגרת אותה.
@@ -1866,13 +2347,16 @@ window.__hodayaStart = function () {
   }
   $('toast').addEventListener('click', function () { clearTimeout(toast._t); this.classList.add('hidden'); });
 
-  // ---------- המירוץ לאלבום: בחירה של כל אורח ----------
-  // ברירת המחדל: רק מצלמים בכיף. מי שבוחר "אני בפנים" רואה את המשימות, הלוח וההתראות של המירוץ.
+  // ---------- משחק האלבום: בחירה של כל אורח ----------
+  // ברירת המחדל: רק מצלמים בכיף. מי שבוחר "אני בפנים" רואה את המשימות, הלוח וההתראות של המשחק.
   function raceIn() { return !!(me && (me.isAdmin || me.race === 'yes')); }
+  // השאלה מופיעה ככרטיס בראש מסך התמונות, בפעם הראשונה שהאורח מגיע לשם (לא כחלון קופץ במסך הבית).
+  // נשארת שם עד שבוחרים, ולא מופיעה אחרי שהמשחק נגמר.
   function maybeAskRace() {
-    if (!me || me.isAdmin || me.race || live.simple || B.page === 'qr' || B.page === 'print') return;
-    if (current === 'who' || current === 'back') return;
-    $('race-ask').classList.remove('hidden');
+    var c = $('p-race-ask'); if (!c) return;
+    var show = !!(me && !me.isAdmin && !me.race && !live.simple && !live.win && current === 'photos' && B.page !== 'qr' && B.page !== 'print');
+    c.classList.toggle('hidden', !show);
+    renderRaceLink();
   }
   function sendRace(join) {
     me.race = join ? 'yes' : 'no'; me.raceUnsent = true; save(LS_KEY, me);
@@ -1881,22 +2365,44 @@ window.__hodayaStart = function () {
     }).catch(function () { /* נשלח שוב בכניסה הבאה */ });
   }
   function chooseRace(join, quiet) {
-    $('race-ask').classList.add('hidden');
+    $('race-ask').classList.add('hidden'); $('p-race-ask').classList.add('hidden');
     sendRace(join);
     gameStep = ''; game = join ? game : null;
     if (join && live.ch) loadGame(true);
     renderGame(); renderRaceLink(); renderMoment();
     if (current === 'photos' && viewing) refreshViewer();
-    if (!quiet) toast(join ? T('📸 מעולה, אתם במירוץ! כשהמארחים יפתחו אותו, המשימות יופיעו במסך התמונות.', '📸 Super, vous êtes dans la course ! Quand les hôtes la lanceront, les défis apparaîtront sur la page des photos.')
+    if (!quiet) toast(join ? T('📸 מעולה, אתם במשחק! כשהמארחים יפתחו אותו, המשימות יופיעו במסך התמונות.', '📸 Super, vous êtes dans le jeu ! Quand les hôtes le lanceront, les défis apparaîtront sur la page des photos.')
       : T('🌿 בכיף! מצלמים מתי שבא לכם, וכל תמונה נכנסת לאלבום. אם תתחרטו, יש קישור קטן בתחתית מסך התמונות.', '🌿 Avec plaisir ! Prenez des photos quand vous voulez, chacune entre dans l’album. Si vous changez d’avis, un petit lien est en bas de la page des photos.'), 6500);
   }
   $('ra-in').addEventListener('click', function () { chooseRace(true); });
   $('ra-out').addEventListener('click', function () { chooseRace(false); });
+  $('pra-in').addEventListener('click', function () { chooseRace(true); });
+  $('pra-out').addEventListener('click', function () { chooseRace(false); });
   function renderRaceLink() {
     var l = $('p-race-join'); if (!l) return;
-    l.classList.toggle('hidden', !(me && !me.isAdmin && me.race !== 'yes' && live.ch && !live.simple));
+    var asking = !$('p-race-ask').classList.contains('hidden');   // הכרטיס כבר שואל: לא צריך גם את הקישור
+    l.classList.toggle('hidden', asking || !(me && !me.isAdmin && me.race !== 'yes' && live.ch && !live.simple));
+    // מי שבמשחק רואה ליד הכפתור הצף את המשימה הבאה שלו. לחיצה מקפיצה לרשימת המשימות
+    var nw = $('p-race-now'); if (!nw) return;
+    var inGame = !!(me && live.ch && !live.simple && raceIn() && game && game.on);
+    nw.classList.toggle('hidden', asking || !inGame);
+    if (!inGame) return;
+    var txt, next = game.asked && (game.tasks || []).filter(function (t) { return !t.done; })[0];
+    if (!game.asked) txt = T('🏁 בוחרים צוות', '🏁 Choisir l’équipe');
+    else if (game.total && game.done >= game.total) txt = T('🏆 הכל צולם!', '🏆 Tout est fait !');
+    else if (next) txt = '🎯 ' + trTask(next.text);
+    else txt = T('🏁 המשימות שלי', '🏁 Mes défis');
+    nw.innerHTML = '';
+    var a = document.createElement('span'); a.className = 'rp-t'; a.textContent = txt; nw.appendChild(a);
+    if (game.asked && game.total) { var c = document.createElement('span'); c.className = 'rp-n'; c.textContent = game.done + '/' + game.total; nw.appendChild(c); }
+    nw.setAttribute('aria-label', T('המשימות שלי במשחק: ', 'Mes défis du jeu : ') + txt.replace(/^\S+\s/, ''));
   }
   $('p-race-join').addEventListener('click', function () { $('race-ask').classList.remove('hidden'); });
+  $('p-race-now').addEventListener('click', function () {
+    var g = $('p-game'); if (!g) return;
+    var y = g.getBoundingClientRect().top + window.pageYOffset - ((document.querySelector('#s-photos .topbar') || {}).offsetHeight || 0) - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toph'), 10) || 0) - 8;
+    window.scrollTo({ top: Math.max(0, y), behavior: REDUCED ? 'auto' : 'smooth' });
+  });
 
   // ---------- טקסטים קבועים בצרפתית, ופס השפה וגודל הטקסט ----------
   // הטקסט העברי המקורי נשמר בצד בפעם הראשונה, כדי שאפשר יהיה לחזור אליו בלי לטעון את הדף מחדש
@@ -1968,6 +2474,7 @@ window.__hodayaStart = function () {
     SCREENS.forEach(function (s) { $('s-' + s).classList.toggle('hidden', s !== name); });
     window.scrollTo(0, 0);
     current = name;
+    document.body.classList.toggle('on-photos', name === 'photos');
     if (changed && !REDUCED) { var sec = $('s-' + name); sec.classList.remove('scr-in'); void sec.offsetWidth; sec.classList.add('scr-in'); }
     renderNav();
     if (name === 'home') renderHome();
@@ -1975,6 +2482,7 @@ window.__hodayaStart = function () {
     if (name === 'who') startWho();
     if (name === 'wishes') startWishes();
     if (name === 'photos') { startPhotos(); }
+    maybeAskRace();
     if (name === 'qr') renderQr();
     if (name === 'back') renderBack();
     if (name === 'home' || name === 'back') loadStats();
@@ -2052,20 +2560,86 @@ window.__hodayaStart = function () {
     $('h-welcome').textContent = cfr('welcome');
     $('h-who').classList.toggle('hidden', !me);
     if (me) $('h-who-name').textContent = T('שלום, ', 'Bonjour, ') + me.name;
+    renderThanks();
     var admin = !!(me && me.isAdmin);
     ['sign', 'stickers', 'nishmat'].forEach(function (m) { $('h-print-' + m).href = (B.url || '') + '?page=print&mode=' + m; });
-    var anyClosed = false;
-    Array.prototype.forEach.call(document.querySelectorAll('#h-menu .tile'), function (t) {
-      var key = t.getAttribute('data-key'), open = !!(B.open && B.open[key]);
-      if (!open) anyClosed = true;
-      t.classList.toggle('hidden', !open && !admin);
-      t.classList.toggle('closed', !open && admin);
-      var b = t.querySelector('.badge');
-      if (!open && admin && !b) { b = document.createElement('span'); b.className = 'badge'; b.textContent = 'סגור לאורחים'; t.querySelector('b').appendChild(b); }
-      if (open && b) b.remove();
-    });
-    $('h-more').classList.toggle('hidden', !anyClosed || admin);
+    renderNow();
+    renderHomeStrip();
     renderPanel();
+  }
+  // ---------- "מה קורה עכשיו" במסך הבית ----------
+  // כרטיס אחד: מה קורה באולם (לפי נגן הלו״ז) ופעולה אחת שמתאימה לרגע.
+  // נשמת פתוחה: לפתוח את נשמת. הברכות פתוחות: לכתוב ברכה. אחרת: להוסיף תמונה.
+  var lastFresh = '';   // מה נפתח אחרון (נשמת או ברכות): הוא מה שקורה עכשיו באולם
+  function guestAction() {
+    var o = B.open || {};
+    if (o.nishmat && live.sync) return 'nishmat';
+    if (lastFresh && o[lastFresh]) return lastFresh;
+    if (o.nishmat) return 'nishmat';
+    if (o.wishes) return 'wishes';
+    if (o.photos) return 'photos';
+    return '';
+  }
+  function renderNow() {
+    var box = $('hn-card'); if (!box) return;
+    var act = guestAction(), pn = FR ? (live.pnf || live.pn) : live.pn;
+    var A = {
+      nishmat: {
+        title: T('אומרים יחד "נשמת כל חי"', 'On dit ensemble « Nichmat kol ’haï »'),
+        sub: T('כל אחד מהטלפון שלו. הטקסט מתקדם יחד עם כולם.', 'Chacun sur son téléphone, le texte avance avec tout le monde.'),
+        go: T('📜 לפתוח את נשמת', '📜 Ouvrir Nichmat')
+      },
+      wishes: {
+        title: T('ברכה להדס, לגיל 12', 'Un vœu pour Hadas, pour ses 12 ans'),
+        sub: (myWishList && myWishList.length) ? T('הברכה שלכם שמורה ותיפתח ביום בת המצווה שלה. אפשר להוסיף עוד אחת.', 'Votre vœu est gardé et sera ouvert le jour de sa bat-mitsva. Vous pouvez en ajouter un autre.') : T('כותבים עכשיו, והיא תיפתח ביום בת המצווה שלה.', 'Écrivez-le maintenant, il sera ouvert le jour de sa bat-mitsva.'),
+        go: T('💌 לכתוב ברכה להדס', '💌 Écrire un vœu à Hadas')
+      },
+      photos: {
+        title: T('מצלמים את הערב', 'On photographie la soirée'),
+        sub: T('כל תמונה שתעלו נכנסת לאלבום של הדס.', 'Chaque photo partagée entre dans l’album de Hadas.'),
+        go: T('➕ להוסיף תמונה', '➕ Ajouter une photo')
+      }
+    }[act];
+    box.classList.toggle('hidden', !A);
+    if (!A) { $('h-more').classList.remove('hidden'); return; }
+    $('hn-kick').textContent = pn ? T('עכשיו באולם: ', 'En ce moment : ') + pn : T('הערב שלנו', 'Notre soirée');
+    $('hn-title').textContent = A.title;
+    $('hn-sub').textContent = A.sub;
+    var g = $('hn-go'); g.textContent = A.go; g.setAttribute('data-go', act);
+    box.setAttribute('data-act', act);
+    // "עוד דברים ייפתחו" רק כשחוץ מהתמונות עוד לא נפתח כלום
+    var o = B.open || {};
+    $('h-more').classList.toggle('hidden', !!(o.nishmat || o.wishes) || !!(me && me.isAdmin));
+  }
+  // פס התמונות האחרונות: עד 6, עם מספר התמונות עד עכשיו
+  function renderHomeStrip() {
+    var box = $('h-strip'); if (!box) return;
+    var open = !!(B.open && B.open.photos);
+    var list = open ? allPhotos() : [];
+    box.classList.toggle('hidden', !open);
+    if (!open) return;
+    var n = list.length, row = $('h-strip-row');
+    $('h-strip-n').textContent = n ? (n === 1 ? T('📸 תמונה אחת עד עכשיו', '📸 Une photo pour l’instant') : T('📸 ' + n + ' תמונות עד עכשיו', '📸 ' + n + ' photos pour l’instant')) : T('📸 עוד אין תמונות', '📸 Pas encore de photo');
+    $('h-strip-all').classList.toggle('hidden', !n);
+    var recent = list.filter(function (p) { return !p.pin && !p.top; }).slice(0, 6);
+    if (recent.length < 6) recent = recent.concat(list.filter(function (p) { return (p.pin || p.top) && recent.indexOf(p) < 0; })).slice(0, 6);
+    var key = (FR ? 'fr:' : 'he:') + recent.map(function (p) { return p.id; }).join(',');
+    if (row.getAttribute('data-k') === key && n) return;
+    row.setAttribute('data-k', key); row.innerHTML = '';
+    if (!n) {
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'hs-empty'; e.setAttribute('data-go', 'photos');
+      e.textContent = T('➕ להוסיף את התמונה הראשונה של הערב', '➕ Ajouter la première photo de la soirée');
+      row.appendChild(e); return;
+    }
+    recent.forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'hs-ph';
+      b.setAttribute('aria-label', T('לפתוח את התמונה', 'Ouvrir la photo') + (p.n ? ' · ' + p.n : ''));
+      var img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.addEventListener('load', function () { img.classList.add('ld'); });
+      setImg(img, p, 300); b.appendChild(img);
+      b.addEventListener('click', function () { go('photos'); openViewer(p.id); });
+      row.appendChild(b);
+    });
   }
 
   // ---------- לוח מנהל ----------
@@ -2096,7 +2670,7 @@ window.__hodayaStart = function () {
     row.appendChild(label); row.appendChild(sw); $(o.box).appendChild(row);
     return row;
   }
-  var OPEN_LBL = { photos: 'תמונות מהערב', nishmat: '"נשמת כל חי"', wishes: '"ברכה להדס"', sync: 'הקריאה המשותפת', game: 'המירוץ לאלבום' };
+  var OPEN_LBL = { photos: 'תמונות מהערב', nishmat: '"נשמת כל חי"', wishes: '"ברכה להדס"', sync: 'הקריאה המשותפת', game: 'משחק האלבום' };
   // "מה מופיע": המתגים הידניים. ליד כל אחד: באיזה חלק הנגן פותח אותו לבד
   function renderToggles() {
     var box = $('h-toggles'); if (!box) return;
@@ -2146,17 +2720,17 @@ window.__hodayaStart = function () {
     showTab(adminTab);
     liveSwitch({ key: 'simple_mode', f: 'simple', box: 'h-live', label: '🛟 מצב פשוט (לשעת חירום): רק תמונות, תגובות וברכות', on: '🛟 מצב פשוט פועל. אצל כולם נשארו רק תמונות ותגובות (וברכות, אם פתוחות). המשחק, הקריאה המשותפת וההתראות כבויים.', off: 'מצב פשוט כובה. הכול חזר בדיוק למה שהיה.' });
     // מקרן או מסך גדול: עונים פעם אחת. כשאין, הכפתור "מסך גדול" לא מופיע בכלל
-    liveSwitch({ key: 'big_screen', f: 'big', box: 'h-big-set', label: '📺 יש באירוע מקרן או מסך גדול', on: '📺 סימנת שיש מקרן. בטאב "המירוץ לאלבום" מופיע עכשיו הכפתור "מסך גדול".', off: 'סימנת שאין מקרן. הכפתור "מסך גדול" הוסתר.' });
+    liveSwitch({ key: 'big_screen', f: 'big', box: 'h-big-set', label: '📺 יש באירוע מקרן או מסך גדול', on: '📺 סימנת שיש מקרן. בטאב "משחק האלבום" מופיע עכשיו הכפתור "מסך גדול".', off: 'סימנת שאין מקרן. הכפתור "מסך גדול" הוסתר.' });
     $('h-big').classList.toggle('hidden', !live.big);
     if (!live.big && bigOpen) $('h-big-x').click();
     liveSwitch({ key: 'test_mode', f: 'test', box: 'h-test', label: '🧪 מצב בדיקה (בדיקות התאריך חלות על כולם, גם עליך)', on: '🧪 מצב בדיקה פועל. היום נחשב יום האירוע, ומשימה נספרת רק מתמונה שצולמה מעכשיו. כולם רואים פס "מצב בדיקה".', off: 'מצב הבדיקה כובה. הדף חזר לכללים הרגילים.' });
     if (!simple) {
-      liveSwitch({ key: 'challenges_on', f: 'ch', box: 'h-game', label: 'המירוץ לאלבום (משימות צילום בדף התמונות)', on: '🏁 המירוץ לאלבום הופעל. כל אורח יראה אותו בכניסה לתמונות.', off: 'המירוץ לאלבום כובה.' });
-      if (live.ch) liveSwitch({ key: 'game_frozen', f: 'fz', box: 'h-game', label: '🔒 לסגור את המירוץ: הניקוד קפוא, התמונות ממשיכות להיכנס לאלבום',
-        ask: 'לסגור את המירוץ?\n\nמעכשיו תמונות חדשות לא נספרות כמשימה, ואי אפשר להחליף או לקחת משימות. התמונות עצמן ממשיכות להיכנס לאלבום כרגיל.\nאפשר לפתוח שוב בכל רגע.',
-        on: '🔒 המירוץ נסגר. הניקוד קפוא, ועכשיו אפשר להכריז על המנצחים.', off: 'המירוץ נפתח שוב.', undo: '🔒 המירוץ נסגר' });
+      liveSwitch({ key: 'challenges_on', f: 'ch', box: 'h-game', label: 'משחק האלבום (משימות צילום בדף התמונות)', on: '🏁 משחק האלבום הופעל. כל אורח יראה אותו בכניסה לתמונות.', off: 'משחק האלבום כובה.' });
+      if (live.ch) liveSwitch({ key: 'game_frozen', f: 'fz', box: 'h-game', label: '🔒 לסגור את המשחק: הניקוד קפוא, התמונות ממשיכות להיכנס לאלבום',
+        ask: 'לסגור את המשחק?\n\nמעכשיו תמונות חדשות לא נספרות כמשימה, ואי אפשר להחליף או לקחת משימות. התמונות עצמן ממשיכות להיכנס לאלבום כרגיל.\nאפשר לפתוח שוב בכל רגע.',
+        on: '🔒 המשחק נסגר. הניקוד קפוא, ועכשיו אפשר להכריז על המנצחים.', off: 'המשחק נפתח שוב.', undo: '🔒 המשחק נסגר' });
       if (live.ch || live.win) liveSwitch({ key: 'winners_on', f: 'win', box: 'h-win', label: '🏆 להכריז על המנצחים (מסך חגיגי לכולם)',
-        ask: 'להכריז עכשיו על המנצחים? כל האורחים יראו מסך חגיגי עם שלושת הראשונים וצוות הבונוס.' + (live.fz ? '' : '\n\nכדאי קודם לסגור את המירוץ, כדי שהניקוד לא ישתנה אחרי ההכרזה.'),
+        ask: 'להכריז עכשיו על המנצחים? כל האורחים יראו מסך חגיגי עם שלושת הראשונים וצוות הבונוס.' + (live.fz ? '' : '\n\nכדאי קודם לסגור את המשחק, כדי שהניקוד לא ישתנה אחרי ההכרזה.'),
         on: '🏆 המנצחים הוכרזו! כל האורחים רואים עכשיו את המסך החגיגי.', off: 'ההכרזה הוסתרה.' });
     }
     renderMomentCtl();
@@ -2227,13 +2801,13 @@ window.__hodayaStart = function () {
     if (a === 'nishmat') return { label: '📖 להיכנס ל"נשמת כל חי"', fn: function () { go('nishmat'); } };
     if (a === 'wishes') return { label: '💌 להיכנס ל"ברכה להדס"', fn: function () { go('wishes'); } };
     if (a === 'photos') return { label: '📸 לתמונות מהערב', fn: function () { go('photos'); } };
-    if (a === 'race' && !simple) return live.ch ? { label: '🏁 לניהול המירוץ לאלבום', fn: function () { save('hodaya.adminTab', 'race'); showTab('race'); loadRace(true); } }
-      : { label: '🏁 להפעיל את המירוץ לאלבום', fn: function () {
-        if (!confirm('להפעיל עכשיו את המירוץ לאלבום? כל אורח יראה את משימות הצילום בכניסה לתמונות.')) return;
-        run('setLive', { phone: me.phone, key: 'challenges_on', value: true }).then(function (r) { live = r.live; save('hodaya.adminTab', 'race'); adminTab = 'race'; renderPanel(); loadAdminContent(); toast('🏁 המירוץ לאלבום הופעל.', 4000); }).catch(function (e) { toast(msgFor(e)); });
+    if (a === 'race' && !simple) return live.ch ? { label: '🏁 לניהול משחק האלבום', fn: function () { save('hodaya.adminTab', 'race'); showTab('race'); loadRace(true); } }
+      : { label: '🏁 להפעיל את משחק האלבום', fn: function () {
+        if (!confirm('להפעיל עכשיו את משחק האלבום? כל אורח יראה את משימות הצילום בכניסה לתמונות.')) return;
+        run('setLive', { phone: me.phone, key: 'challenges_on', value: true }).then(function (r) { live = r.live; save('hodaya.adminTab', 'race'); adminTab = 'race'; renderPanel(); loadAdminContent(); toast('🏁 משחק האלבום הופעל.', 4000); }).catch(function (e) { toast(msgFor(e)); });
       } };
     if (a === 'winners' && !simple && live.ch && !live.win) return { label: '🏆 להכריז על המנצחים', fn: function () {
-      if (!confirm('להכריז עכשיו על המנצחים? כל האורחים יראו מסך חגיגי עם שלושת הראשונים.' + (live.fz ? '' : '\n\nהמירוץ ייסגר קודם, כדי שהניקוד לא ישתנה אחרי ההכרזה.'))) return;
+      if (!confirm('להכריז עכשיו על המנצחים? כל האורחים יראו מסך חגיגי עם שלושת הראשונים.' + (live.fz ? '' : '\n\nהמשחק ייסגר קודם, כדי שהניקוד לא ישתנה אחרי ההכרזה.'))) return;
       (live.fz ? Promise.resolve() : run('setLive', { phone: me.phone, key: 'game_frozen', value: true })).then(function () {
         return run('setLive', { phone: me.phone, key: 'winners_on', value: true });
       }).then(function (r) { live = r.live; renderPanel(); feedSoon(300); toast('🏆 המנצחים הוכרזו! כל האורחים רואים עכשיו את המסך החגיגי.', 5000); }).catch(function (e) { toast(msgFor(e)); });
@@ -2251,6 +2825,8 @@ window.__hodayaStart = function () {
     var act = nowAction(cur), ab = $('h-now-act');
     ab.classList.toggle('hidden', !act);
     if (act) { ab.textContent = act.label; ab.onclick = act.fn; }
+    renderMusic(cur);
+    cdRun();
     var nb = $('h-part-next'), bb = $('h-part-back');
     nb.disabled = !nx;
     nb.textContent = nx ? (parts.now < 0 ? '▶ להתחיל: ' : '▶ הבא: ') + nx.name : 'כל חלקי הערב התחילו 💛';
@@ -2263,10 +2839,119 @@ window.__hodayaStart = function () {
       li.className = i === parts.now ? 'now' : (x.at ? 'done' : '');
       var nm = mk('span', 'pn', (i === parts.now ? '▶ ' : (x.at ? '✓ ' : '')) + x.name);
       if (x.at) nm.appendChild(mk('small', '', x.at));
+      if (x.music) nm.appendChild(mk('small', 'pmus', '🎵 ' + x.music.n));
       li.appendChild(nm);
       if (i !== parts.now) li.appendChild(btn('jump', x.at ? 'לחזור' : 'לעבור', function () { jumpTo(i); }));
       ol.appendChild(li);
     });
+  }
+  // ---------- ספירה לאחור לחלק הבא (רק המנהל) ----------
+  // לפי השעה המתוכננת של החלק הבא (שורה part_plan, שעון ישראל). טיימר אחד, שרץ רק כשיש חלק הבא עם שעה,
+  // רק כשהנגן מוצג והדף גלוי. בשתי הדקות האחרונות השורה מתחממת, וכשהגיע הזמן הכפתור "הבא" נושם בעדינות
+  // (ורטט קל אחד באנדרואיד) עד שלוחצים. אף פעם לא עוברים חלק לבד.
+  var cdTimer = null, cdFmt = null, cdArmed = {}, cdBuzzed = {};
+  function jlmSec(ms) {
+    try {
+      cdFmt = cdFmt || new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+      var p = {}; cdFmt.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+      return (p.hour % 24) * 3600 + p.minute * 60 + p.second;
+    } catch (e) { var d = new Date(ms); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); }
+  }
+  function hm2s(t) { var m = /^(\d\d):(\d\d)/.exec(t || ''); return m ? +m[1] * 3600 + +m[2] * 60 : null; }
+  function s2hm(s) { s = ((s % 86400) + 86400) % 86400; return ('0' + Math.floor(s / 3600)).slice(-2) + ':' + ('0' + Math.floor(s % 3600 / 60)).slice(-2); }
+  function fmtDur(s) {
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + x).slice(-2);
+  }
+  function fmtLate(min) { return min < 60 ? min + ' דק׳' : Math.floor(min / 60) + ' שע׳' + (min % 60 ? ' ו-' + (min % 60) + ' דק׳' : ''); }
+  // בחזרה (מצב בדיקה) הלו״ז זז יחד עם השעה שבה התחלת את החלק הראשון, כדי שהספירה תהיה אמיתית גם בצהריים
+  function planShift() {
+    var best = null;
+    parts.parts.forEach(function (x) { var a = hm2s(x.at), p = hm2s(x.plan); if (a !== null && p !== null && (best === null || a < best.a)) best = { a: a, p: p }; });
+    return best ? best.a - best.p : null;
+  }
+  function cdStop() { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } }
+  // מעדכן את השורה. מחזיר true כשצריך להמשיך לתקתק
+  function cdTick() {
+    var el = $('h-next-cd'), nb = $('h-part-next');
+    if (!el || !nb || !parts) return false;
+    var ni = nextIndex(), nx = parts.parts[ni], plan = nx ? hm2s(nx.plan) : null;
+    if (plan === null) { el.classList.add('hidden'); nb.classList.remove('due'); return false; }
+    el.classList.remove('hidden');
+    var shift = 0;
+    if (live.test) {
+      shift = planShift();
+      if (shift === null) { el.className = 'nx-cd'; el.textContent = 'מתוכנן ל-' + nx.plan + '. בחזרה, הספירה מתחילה כשמתחילים את החלק הראשון.'; nb.classList.remove('due'); return false; }
+    }
+    var when = plan + shift, diff = when - jlmSec(Date.now()), shown = s2hm(when);
+    if (diff < -43200) diff += 86400; else if (diff > 43200) diff -= 86400;
+    var key = ni + '|' + shown + '|' + parts.now;
+    if (diff > 0) {
+      cdArmed[key] = 1;
+      el.className = 'nx-cd' + (diff <= 120 ? ' soon' : '');
+      el.textContent = 'הבא בעוד ' + fmtDur(diff) + ' · מתוכנן ל-' + shown;
+      nb.classList.remove('due');
+    } else {
+      var late = Math.floor(-diff / 60);
+      el.className = 'nx-cd due';
+      el.textContent = late < 1 ? 'הגיע הזמן לחלק הבא · מתוכנן ל-' + shown : 'באיחור של ' + fmtLate(late) + ' · היה מתוכנן ל-' + shown;
+      nb.classList.add('due');
+      // רטט קל אחד, רק כשהרגע הגיע מול העיניים (לא כשפותחים את הדף באיחור)
+      if (cdArmed[key] && !cdBuzzed[key]) { cdBuzzed[key] = 1; if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { } } }
+    }
+    return true;
+  }
+  function cdRun() {
+    var need = cdTick(), nb = $('h-part-next');
+    if (!need || document.hidden || !nb || nb.offsetParent === null) return cdStop();
+    if (!cdTimer) cdTimer = setInterval(function () {
+      var b = $('h-part-next');
+      if (document.hidden || !b || b.offsetParent === null || !cdTick()) cdStop();
+    }, 1000);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cdStop(); else if (me && me.isAdmin && parts) cdRun(); });
+
+  // ---------- המוזיקה של השלב (רק המנהל) ----------
+  // כשעוברים לשלב עם מוזיקה: כפתור גדול קופץ פנימה, פועם בעדינות עד שלוחצים, ובאנדרואיד רטט קצר אחד.
+  // הלחיצה פותחת את הפלייליסט באפליקציית ספוטיפיי (בלי ניגון אוטומטי ובלי התחברות), ואז הכפתור נרגע ל"מתנגן".
+  var musicSig = null, musicKey = null;
+  function playlistUrl(id) { return 'https://open.spotify.com/playlist/' + encodeURIComponent(id); }
+  function musicTapped() { return load('hodaya.musicTap') || ''; }
+  function renderMusic(cur) {
+    var box = $('h-music'); if (!box) return;
+    var m = cur && cur.music, extra = (parts && parts.music) || [];
+    var key = m ? parts.now + '|' + (cur.at || '') + '|' + m.id : '';
+    var played = !!m && musicTapped() === key;
+    var sig = (cur ? 'c' : 'n') + key + (played ? 'p' : '') + '#' + extra.map(function (x) { return x.id + x.n; }).join(',');
+    if (sig === musicSig) return;
+    var changed = musicKey !== null && key && key !== musicKey && !played;
+    musicSig = sig; musicKey = key;
+    box.innerHTML = '';
+    if (m) {
+      var a = document.createElement('a');
+      a.className = 'mus-go' + (played ? ' playing' : ' fresh') + (changed ? ' pop' : '');
+      a.href = playlistUrl(m.id); a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', (played ? 'מתנגן: ' : 'לנגן בספוטיפיי: ') + m.n);
+      a.appendChild(mk('span', 'mus-ico', '🎵'));
+      var tx = mk('span', 'mus-tx', '');
+      tx.appendChild(mk('b', '', (played ? 'מתנגן: ' : 'לנגן: ') + m.n));
+      tx.appendChild(mk('small', '', played ? 'אפשר ללחוץ שוב כדי לפתוח את הפלייליסט' : 'פותח את הפלייליסט באפליקציית ספוטיפיי'));
+      a.appendChild(tx);
+      a.addEventListener('click', function () { save('hodaya.musicTap', key); musicSig = null; setTimeout(function () { renderMusic(parts && parts.parts[parts.now]); }, 400); });
+      box.appendChild(a);
+      if (changed && navigator.vibrate) { try { navigator.vibrate(70); } catch (e) { } }
+    } else if (cur) {
+      box.appendChild(mk('p', 'mus-none', '🎵 בלי מוזיקה בשלב הזה'));
+    }
+    if (extra.length) {
+      var ex = mk('div', 'mus-extra', '');
+      ex.appendChild(mk('span', 'mus-ex-k', 'פלייליסטים נוספים:'));
+      extra.forEach(function (x) {
+        var l = document.createElement('a'); l.className = 'mus-chip'; l.href = playlistUrl(x.id); l.target = '_blank'; l.rel = 'noopener';
+        l.textContent = '🎵 ' + x.n; ex.appendChild(l);
+      });
+      box.appendChild(ex);
+    }
   }
   function jumpTo(i) {
     var x = parts.parts[i], sendAlert = $('h-part-alert').checked && !live.simple;
@@ -2280,7 +2965,7 @@ window.__hodayaStart = function () {
     req.phone = me.phone;
     runRetry('setPart', req).then(function (r) {
       parts = r; partsAt = Date.now();
-      B.open = r.open; momentLs.closed = 0; applyLive(r.live);
+      B.open = r.open; applyLive(r.live);
       renderHome();
       var cur = r.parts[r.now];
       toast(cur ? '▶ ' + cur.name + (cur.at ? ' מ-' + cur.at : '') + '.' + (r.alerted ? ' נשלחה התראה לכולם.' : '') + (cur.opens && cur.opens.length ? ' ' + opensText(cur.opens) : '') : 'חלקי הערב אופסו.', 5000);
@@ -2297,7 +2982,7 @@ window.__hodayaStart = function () {
     if (!parts || parts.now < 0) return;
     var cur = parts.parts[parts.now], prev = parts.parts[parts.prev];
     // אם רק קפצת אחורה לחלק שכבר התחיל קודם, השעה המקורית שלו נשארת
-    var keepTime = prev && prev.at && cur.at && cur.at < prev.at;
+    var keepTime = parts.prevKeep !== undefined ? !!parts.prevKeep : (prev && prev.at && cur.at && cur.at < prev.at);
     if (!confirm(prev ? 'לחזור ל"' + prev.name + '"? ' + (keepTime ? 'השעה של "' + cur.name + '" נשארת כמו שהיא' : 'השעה של "' + cur.name + '" תימחק') + ', ומה שהוא פתח לבד ייסגר. לא תישלח התראה.' : 'לבטל את "' + cur.name + '"? הערב יחזור למצב "עוד לא התחלנו".')) return;
     movePart({ undo: true, from: parts.now });
   });
@@ -2307,12 +2992,12 @@ window.__hodayaStart = function () {
     if (!$('h-moment-off')) return;
     var m = live.moment;
     $('h-moment-off').classList.toggle('hidden', !m);
-    $('h-moment-now').textContent = m ? 'מוצג עכשיו לכולם: "' + m.t + '"' + (m.tf ? ' (ובצרפתית: "' + m.tf + '")' : '') + '. נעלם לבד אחרי 5 דקות.' : '';
+    $('h-moment-now').textContent = m ? 'נשלח לכולם: "' + m.t + '"' + (m.tf ? ' (ובצרפתית: "' + m.tf + '")' : '') + '. כל אורח רואה אותה פעם אחת כחלונית קצרה. מי שייכנס לדף ב-5 הדקות הקרובות יראה אותה גם. "להסתיר" עוצר את זה.' : '';
   }
   function sendMoment(text, textFr, b) {
     b = b || $('h-moment-send'); b.disabled = true;
     return run('sendMoment', { phone: me.phone, text: text, textFr: text ? textFr || '' : '' }).then(function (r) {
-      momentLs.closed = 0; applyLive(r.live); renderMomentCtl();
+      applyLive(r.live); renderMomentCtl();
       toast(text ? '📣 נשלח! מי שהדף פתוח אצלו יראה את זה תוך כ-15 שניות. אצל מי שהדף סגור זה לא יופיע, אז כדאי גם להכריז.' : 'ההתראה הוסתרה.', 6000);
     }).catch(function (err) { toast(msgFor(err)); }).then(function () { b.disabled = false; });
   }
@@ -2400,7 +3085,7 @@ window.__hodayaStart = function () {
         '• ' + (sum.wishes === 1 ? 'ברכה אחת' : sum.wishes + ' ברכות') + '.\n' +
         '• משחק הצילום: הצוותים וההתקדמות.\n' +
         '• בחירת המארחים, ו"נשמת כל חי" ו"ברכה להדס" ייסגרו שוב לאורחים.\n' +
-        '• המירוץ לאלבום, ההכרזה, הקריאה המשותפת, המצב הפשוט ונגן הלו״ז חוזרים להתחלה (הכול כבוי).\n\n' +
+        '• משחק האלבום, ההכרזה, הקריאה המשותפת, המצב הפשוט ונגן הלו״ז חוזרים להתחלה (הכול כבוי).\n\n' +
         'לא נמחקים: הטקסטים בלשונית "תוכן" והטלפונים של המנהלים.\n' +
         'לפני המחיקה נשמר עותק של הגיליון בתיקיית האירוע.\n\n' +
         'הכפתור עובד עד ' + sum.until + '.' +
@@ -2450,7 +3135,7 @@ window.__hodayaStart = function () {
     'בנגן הלו״ז לוחצים "להתחיל" ו"הבא" כמה פעמים, ובטלפון השני רואים את ההתראה ואת מה שנפתח.',
     'ב"נשמת כל חי" מדליקים קריאה משותפת, מעבירים את ההובלה לטלפון השני, ומקדמים פסקה.',
     'כותבים ברכה מהטלפון השני ורואים את המעטפה.',
-    'מדליקים את המירוץ לאלבום, מצלמים משימה אחת, ורואים אותה אצלך בלוח.',
+    'מדליקים את משחק האלבום, מצלמים משימה אחת, ורואים אותה אצלך בלוח.',
     'בסוף: "לנקות את נתוני הבדיקה", מכבים את מצב הבדיקה, ובודקים שב"מוכן לערב" הכול ירוק.'
   ];
   var rehearsed = load('hodaya.rehearse') || {};
@@ -2480,7 +3165,7 @@ window.__hodayaStart = function () {
     runRetry('identify', me.phone).then(function (r) {
       var changed = me.isAdmin !== !!r.isAdmin || me.token !== r.token;
       me.isAdmin = !!r.isAdmin; me.token = r.token;
-      // הבחירה במירוץ נשמרת בשרת לפי הטלפון. בחירה שנעשתה בלי רשת נשלחת עכשיו
+      // הבחירה במשחק נשמרת בשרת לפי הטלפון. בחירה שנעשתה בלי רשת נשלחת עכשיו
       if (me.raceUnsent && me.race) sendRace(me.race === 'yes');
       else if ((r.race || '') !== (me.race || '')) { me.race = r.race || ''; if (current === 'photos') { loadGame(true); renderGame(); } }
       save(LS_KEY, me);
@@ -2496,6 +3181,7 @@ window.__hodayaStart = function () {
     var before = B.open || {};
     var fresh = [];
     Object.keys(open || {}).forEach(function (k) { if (open[k] && !before[k]) fresh.push(k); });
+    fresh.forEach(function (k) { if (k === 'nishmat' || k === 'wishes') lastFresh = k; });
     B.open = open;
     renderNav();
     if (content && !(me && me.isAdmin)) {
@@ -2511,10 +3197,7 @@ window.__hodayaStart = function () {
       if (adminTab === 'parts' && Date.now() - partsAt > 60000) loadParts();
     } else if (current === 'home') {
       renderHome();
-      fresh.forEach(function (k) {
-        var t = document.querySelector('#h-menu .tile[data-key="' + k + '"]');
-        if (t) { t.classList.remove('fresh'); void t.offsetWidth; t.classList.add('fresh'); }
-      });
+      if (fresh.length) { var t = $('hn-card'); t.classList.remove('fresh'); void t.offsetWidth; t.classList.add('fresh'); }
     }
     if (fresh.length && !(me && me.isAdmin)) {
       toast(T('נפתח עכשיו: ', 'Vient d’ouvrir : ') + fresh.map(function (k) { return FR && ACT_FR[k] ? ACT_FR[k] : ACTIVITY[k] ? ACTIVITY[k].label : k; }).join(', '), 5000);
@@ -2703,7 +3386,7 @@ window.__hodayaStart = function () {
     $('w-mine').classList.toggle('hidden', !myWishList.length);
     myWishList.forEach(function (w) {
       var row = document.createElement('div'); row.className = 'wish-item';
-      var txt = document.createElement('div'); txt.className = 'txt'; txt.textContent = w.text;
+      var txt = document.createElement('div'); txt.className = 'txt'; txt.setAttribute('data-ugc', ''); txt.textContent = w.text;
       var from = document.createElement('span'); from.className = 'from'; from.textContent = w.name ? T('מאת: ', 'De la part de : ') + w.name : '';
       txt.appendChild(from); row.appendChild(txt);
       if (wishEditable) {
@@ -2826,8 +3509,29 @@ window.__hodayaStart = function () {
       ec: size >= 5 ? 'Q' : 'M', showTitle: size >= 5, font: { 4: 2.3, 5: 2.7, 6: 3.1 }[size] || 2.7 };
   }
 
+  // מקטינים את דף ה-A4 כולו לרוחב המסך (בלי לשבור את העימוד). בהדפסה ה-CSS מבטל את ההקטנה
+  function fitA4() {
+    var f = $('q-fit'), a = $('q-a4');
+    if (!f || !a || $('s-qr').classList.contains('hidden')) return;
+    var W = a.offsetWidth, H = a.offsetHeight; if (!W) return;
+    var avail = Math.min(document.documentElement.clientWidth || 9999, window.innerWidth || 9999) - 24;
+    var k = Math.min(1, avail / W);
+    f.style.width = Math.floor(W * k) + 'px'; f.style.height = Math.floor(H * k) + 'px';
+    a.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : '';
+    $('q-zoom').classList.toggle('hidden', k >= 0.98);
+  }
+  // נשמת כל חי: אם הנוסח שבגיליון ארוך מדף אחד, מקטינים מעט את האותיות עד שהכול נכנס
+  function fitNishmat() {
+    var pg = $('q-nishmat'), tx = $('q-n-text'), pt = 13;
+    tx.style.fontSize = '';
+    while (pg.scrollHeight > pg.clientHeight + 1 && pt > 10) { pt -= 0.25; tx.style.fontSize = pt + 'pt'; }
+    return pt;
+  }
+  window.addEventListener('resize', fitA4);
+
   function renderQr() {
-    var url = B.url || '';
+    // הקוד מוביל תמיד לכתובת הקבועה של הדף (smart-studio.dev/hadas), גם כשההדפסה נפתחה מהקישור הגיבוי
+    var url = B.site || B.url || '';
     var caption = (B.content && B.content.qr_caption) || QR_CAPTION_DEFAULT;
     heroTitle($('q-title'), false);
     whenLines($('q-sub'), B.subtitle || '');
@@ -2850,12 +3554,16 @@ window.__hodayaStart = function () {
       tx.innerHTML = '';
       paras.forEach(function (x) { tx.appendChild(mk('p', '', x)); });
       if (!paras.length) tx.appendChild(mk('p', 'np-empty', 'עוד אין נוסח בגיליון. מדביקים אותו בלשונית "תוכן", בשורה nishmat.'));
-      $('q-help').textContent = 'נשמת כל חי, ' + n2(paras.length, 'פסקה אחת', '# פסקאות') + ' מהגיליון. הכול נכנס בדף A4 אחד. מדפיסים בקנה מידה 100%, בלי כותרות ותחתיות. אם במחשב שלך זה גולש לעמוד שני, אפשר להדפיס דו־צדדי (הפוך לאורך). הפרחים יוצאים באפור, כמו במדפסת שחור-לבן. כדאי להדפיס עותק אחד לבדיקה לפני כל העותקים.';
+      fitA4();
+      var pt = fitNishmat();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (qrMode === 'nishmat') fitNishmat(); });
+      $('q-help').textContent = 'נשמת כל חי, ' + n2(paras.length, 'פסקה אחת', '# פסקאות') + ' מהגיליון, על דף A4 אחד' + (pt < 13 ? ' (הנוסח ארוך, אז האותיות הוקטנו מעט כדי שייכנס)' : '') + '. בהדפסה: גודל נייר A4, קנה מידה 100% (לא "התאמה לדף"), בלי כותרות ותחתיות. הפרחים יוצאים באפור, כמו במדפסת שחור-לבן. כדאי להדפיס עותק אחד לבדיקה לפני כל העותקים.';
       return;
     }
     $('q-help').textContent = qrMode === 'stickers'
       ? L.count + ' מדבקות בדף (' + L.cols + '×' + L.rows + '), כל אחת ' + qrSize + '×' + qrSize + ' ס״מ. הפרחים מוצגים באפור, כמו שייצאו במדפסת שחור-לבן. ל-30 מדבקות צריך ' + Math.ceil(30 / L.count) + ' דפים. בהדפסה: גודל A4, קנה מידה 100% (לא "התאמה לדף"), בלי כותרות ותחתיות.'
-      : 'שלט אחד גדול לכניסה לאולם, על דף A4 רגיל.';
+      : 'שלט אחד גדול לכניסה לאולם, על דף A4 רגיל. בהדפסה: גודל נייר A4, קנה מידה 100%, בלי כותרות ותחתיות.';
+    fitA4();
 
     var draw = function () {
       try {
@@ -2881,6 +3589,7 @@ window.__hodayaStart = function () {
         sh.style.width = (L.cols * L.mm) + 'mm';
         sh.style.gridTemplateColumns = 'repeat(' + L.cols + ', ' + L.mm + 'mm)';
         sh.innerHTML = html;
+        fitA4();
       } catch (e) { $('q-box').textContent = 'לא הצלחתי לצייר את הקוד.'; $('q-sheet').textContent = 'לא הצלחתי לצייר את הקוד.'; }
     };
     if (window.qrcode) return draw();
@@ -3452,17 +4161,20 @@ window.__hodayaStart = function () {
 
   function renderStatus() {
     var el = $('p-status');
+    var tyLeft = items.filter(function (it) { return it.stage === 'small' || it.stage === 'orig'; }).length;
+    if (thanksShown() && tyLeft !== tyLast) {
+      // כשההעלאות שנשארו בטלפון הזה מסתיימות, מביאים שוב את הסיכום, כדי שהכרטיס יספור גם אותן
+      if (!tyLeft && tyLast > 0) { statsAsked = false; loadStats(); }
+      tyLast = tyLeft; renderThanks();
+    }
     var smalls = items.filter(function (it) { return it.stage === 'small'; }).length;
     var p = progress();
     var lines = [];
     if (navigator.onLine === false && p.left) {
       lines.push(T('<div class="line">⏸️ אין כרגע חיבור לרשת. ברגע שהוא יחזור, ההעלאה תמשיך לבד.</div>', '<div class="line">⏸️ Pas de réseau pour le moment. Dès qu’il revient, l’envoi reprend tout seul.</div>'));
     }
-    if (smalls) lines.push('<div class="line"><span class="dot"></span> ' + T('מכינים ' + plural(smalls) + ' לפיד…', 'Préparation de ' + plural(smalls) + ' pour le fil…') + '</div>');
+    // ההתקדמות עצמה (שני השלבים: בפיד, ואז באיכות מלאה) מוצגת בפס שבכפתור הצף, ובשאר המסכים בעיגול הקטן שלמטה
     if (p.left) {
-      lines.push('<div class="progress"><i style="width:' + p.pct + '%"></i></div>');
-      lines.push('<div class="line" style="justify-content:space-between"><span>' + T('עולות לאלבום של הדס באיכות מלאה', 'Envoi vers l’album de Hadas en pleine qualité') + ' · <b>' + p.pct + '%</b></span><span>' + etaText(p) + '</span></div>');
-      lines.push(T('<div class="line" style="font-size:13px">כדי שנוכל להכין להדס אלבום יפה, התמונות שלכם עולות באיכות המלאה. נשמח אם תשאירו את הדף פתוח והמסך דולק עד שזה מסתיים 🙏 בינתיים אפשר לגלול ולהגיב.</div>', '<div class="line" style="font-size:13px">Pour préparer à Hadas un bel album, vos photos sont envoyées en pleine qualité. Merci de laisser la page ouverte et l’écran allumé jusqu’à la fin 🙏 En attendant, vous pouvez faire défiler et réagir.</div>'));
       if (!stored) lines.push(T('<div class="line" style="font-size:13px">הטלפון הזה לא מאפשר לשמור את ההעלאה להמשך, אז אם הדף ייסגר, נבקש להעלות שוב את מה שלא הסתיים.</div>', '<div class="line" style="font-size:13px">Ce téléphone ne permet pas de garder l’envoi en mémoire : si la page se ferme, il faudra renvoyer ce qui n’est pas terminé.</div>'));
     } else if (p.n) {
       lines.push('<div class="line thanks">' + (FR ? '💛 Merci beaucoup ! ' + (p.n === 1 ? 'Votre photo a été envoyée' : 'Vos ' + p.n + ' photos ont été envoyées') + ' en pleine qualité dans l’album de Hadas.' : '💛 תודה רבה! ' + (p.n === 1 ? 'התמונה שלך עלתה' : 'כל ' + p.n + ' התמונות שלך עלו') + ' באיכות מלאה לאלבום של הדס.') + '</div>');
@@ -3479,6 +4191,8 @@ window.__hodayaStart = function () {
     var box = $('p-ustrip'); if (!box) return;
     var round = items.filter(function (it) { return it.stage !== 'failed' && it.stage !== 'deleted'; });
     var done = round.filter(function (it) { return it.stage === 'done'; }).length;
+    var feed = round.filter(function (it) { return it.stage === 'orig' || it.stage === 'done'; }).length;
+    var prep = round.length - feed, full = round.length - done;
     var celebrate = stripWasLeft > 0 && p.left === 0 && round.length > 0;
     stripWasLeft = p.left;
     if (!round.length || (!p.left && !celebrate && !stripDoneT)) { if (!stripDoneT) { box.classList.add('hidden'); box.innerHTML = ''; stripEls = {}; } return; }
@@ -3487,23 +4201,44 @@ window.__hodayaStart = function () {
     if (!head) { head = document.createElement('div'); head.className = 'us-head'; box.appendChild(head); }
     var row = box.querySelector('.us-row');
     if (!row) { row = document.createElement('div'); row.className = 'us-row'; box.appendChild(row); }
-    head.innerHTML = p.left
-      ? '<b>' + T('הועלו ' + done + ' מתוך ' + round.length, done + ' sur ' + round.length + ' envoyées') + '</b><span>' + p.pct + '%</span>'
-      : '<b class="us-ok">' + T(round.length === 1 ? '✓ התמונה עלתה!' : '✓ כל ' + round.length + ' התמונות עלו!', '✓ ' + (round.length === 1 ? 'Photo envoyée' : 'Les ' + round.length + ' photos sont envoyées') + ' !') + '</b>';
+    if (p.left) {
+      // שני השלבים בשורה אחת: מה כבר בפיד (כולם רואים), ומה עוד עולה באיכות מלאה לאלבום
+      var parts = [];
+      if (feed) parts.push(FR ? (feed === 1 ? '1 photo déjà dans le fil' : feed + ' photos déjà dans le fil') : (feed === 1 ? 'תמונה אחת כבר בפיד' : feed + ' תמונות כבר בפיד'));
+      if (prep) parts.push(FR ? (prep === 1 ? '1 en préparation' : prep + ' en préparation') : (prep === 1 ? 'אחת בהכנה לפיד' : prep + ' בהכנה לפיד'));
+      parts.push(FR ? (full === 1 ? 'encore 1 en pleine qualité, en arrière-plan' : 'encore ' + full + ' en pleine qualité, en arrière-plan') : (full === 1 ? 'עוד אחת עולה באיכות מלאה ברקע' : 'עוד ' + full + ' עולות באיכות מלאה ברקע'));
+      head.innerHTML = '<div class="us-h1"><span>' + esc(parts.join(' · ')) + '</span><b>' + p.pct + '%</b></div>' +
+        '<div class="us-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p.pct + '"><i style="width:' + p.pct + '%"></i></div>' +
+        '<div class="us-sub"><span>' + esc(etaText(p)) + '</span><span>' + T('נא להשאיר את הדף פתוח', 'Merci de garder la page ouverte') + '</span></div>';
+    } else {
+      head.innerHTML = '<b class="us-ok">' + T(round.length === 1 ? 'התמונה באלבום באיכות מלאה ✓' : 'כל ' + round.length + ' התמונות באלבום באיכות מלאה ✓',
+        (round.length === 1 ? 'La photo est dans l’album en pleine qualité' : 'Les ' + round.length + ' photos sont dans l’album en pleine qualité') + ' ✓') + '</b>';
+    }
     var R = 15, C = 2 * Math.PI * R, keep = {};
     round.slice(-16).forEach(function (it) {
       keep[it.id] = 1;
-      var e = stripEls[it.id];
-      if (!e) {
-        e = document.createElement('span'); e.className = 'ut';
-        e.innerHTML = '<img alt=""><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="trk" cx="18" cy="18" r="' + R + '"/><circle class="arc" cx="18" cy="18" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '"/></svg><b aria-hidden="true">✓</b>';
-        stripEls[it.id] = e; row.appendChild(e);
+      var w = stripEls[it.id];
+      if (!w) {
+        w = document.createElement('span'); w.className = 'utw';
+        w.innerHTML = '<span class="ut"><img alt=""><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="trk" cx="18" cy="18" r="' + R + '"/><circle class="arc" cx="18" cy="18" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '"/></svg>' +
+          '<i class="ut-feed" aria-hidden="true">' + icon('check') + '</i><b aria-hidden="true">' + icon('check') + '</b></span><small class="ut-l"></small>';
+        stripEls[it.id] = w; row.appendChild(w);
       }
+      var e = w.querySelector('.ut');
       var im = e.querySelector('img'); if (it.preview && im.getAttribute('src') !== it.preview) im.setAttribute('src', it.preview);
-      var f = it.stage === 'done' ? 1 : Math.min(0.97, (it.sent || 0) / (it.size || 1)) * 0.9 + (it.stage === 'orig' ? 0.08 : 0.02);
+      // העיגול מראה את ההעלאה באיכות מלאה. בשלב הראשון (הכנה לפיד) הוא כמעט ריק
+      var f = it.stage === 'done' ? 1 : it.stage === 'orig' ? Math.max(0.06, Math.min(0.97, (it.sent || 0) / (it.size || 1))) : 0.03;
       e.querySelector('.arc').style.strokeDashoffset = (C * (1 - f)).toFixed(1);
-      e.classList.toggle('ok', it.stage === 'done');
+      var st = it.stage === 'done' ? 'ok' : it.stage === 'orig' ? 'feed' : 'prep';
+      e.classList.toggle('ok', st === 'ok');
+      e.classList.toggle('in-feed', st === 'feed');
       e.classList.toggle('wait', !it.preview);
+      var l = w.querySelector('.ut-l');
+      if (l.getAttribute('data-st') !== st) {
+        l.setAttribute('data-st', st);
+        l.textContent = st === 'ok' ? T('באיכות מלאה ✓', 'Pleine qualité ✓') : st === 'feed' ? T('בפיד ✓', 'Dans le fil ✓') : T('מכינים…', 'Préparation…');
+        w.setAttribute('title', st === 'ok' ? T('באלבום באיכות מלאה ✓', 'Dans l’album en pleine qualité ✓') : st === 'feed' ? T('כבר בפיד. עולה עכשיו באיכות מלאה', 'Déjà dans le fil. Envoi en pleine qualité en cours') : T('מכינים לפיד', 'Préparation pour le fil'));
+      }
     });
     Object.keys(stripEls).forEach(function (k) { if (!keep[k]) { stripEls[k].remove(); delete stripEls[k]; } });
     if (celebrate) {
@@ -3522,17 +4257,27 @@ window.__hodayaStart = function () {
     if (!n) { bar.classList.add('hidden'); releaseWakeLock(); return; }
     requestWakeLock();
     if (!show) { bar.classList.add('hidden'); return; }
-    bar.innerHTML = '📷 ' + (FR ? (n === 1 ? 'Une photo part' : n + ' photos partent') + ' vers l’album de Hadas' : (n === 1 ? 'תמונה אחת שלך עולה' : n + ' תמונות שלך עולות') + ' לאלבום של הדס') + ' · <span class="pct">' + p.pct + '%</span>' +
-      '<small>' + (wakeLock ? T('המסך יישאר דולק לבד עד הסוף. ', 'L’écran restera allumé jusqu’à la fin. ') : T('נשמח אם תשאירו את המסך פתוח עוד רגע 🙏 ', 'Merci de garder l’écran allumé encore un instant 🙏 ')) + etaText(p) + '</small>';
+    var R = 13, C = 2 * Math.PI * R;
+    if (!bar.querySelector('.lb-ring')) {
+      bar.innerHTML = '<span class="lb-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="trk" cx="16" cy="16" r="' + R + '"/><circle class="arc" cx="16" cy="16" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '"/></svg><b></b></span>' +
+        '<span class="lb-t"><b>' + T('עולה ברקע', 'Envoi en arrière-plan') + '</b> · ' + T('נא להשאיר את הדף פתוח', 'merci de garder la page ouverte') + '</span>';
+    }
+    bar.querySelector('.lb-ring b').textContent = p.pct + '%';
+    bar.querySelector('.lb-ring .arc').style.strokeDashoffset = (C * (1 - p.pct / 100)).toFixed(1);
+    bar.setAttribute('aria-label', T('עולה ברקע ' + p.pct + '%. נא להשאיר את הדף פתוח. לחיצה מציגה את הפרטים', 'Envoi en arrière-plan ' + p.pct + ' %. Merci de garder la page ouverte. Appuyez pour les détails'));
     bar.classList.remove('hidden');
   }
+
+  // לחיצה על העיגול: מעבר למסך התמונות, שם הפס בכפתור הצף מראה כל תמונה ואת שני השלבים
+  $('lockbar').addEventListener('click', function () { go('photos'); });
+  $('lockbar').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go('photos'); } });
 
   // ---------- סיכום אישי אחרי הערב ----------
   var stats = null, statsAsked = false;
   function loadStats() {
-    if (!B.after || !me || statsAsked) return;
+    if ((!B.after && !B.thanks) || !me || statsAsked) return;
     statsAsked = true;
-    runRetry('myStats', me.phone).then(function (r) { stats = r; renderStats(); }).catch(function () { statsAsked = false; });
+    runRetry('myStats', me.phone).then(function (r) { stats = r; renderStats(); renderThanks(); }).catch(function () { statsAsked = false; });
   }
   function statsText(st) {
     var out = [];
@@ -3553,11 +4298,62 @@ window.__hodayaStart = function () {
     ['h-sum', 'b-sum'].forEach(function (id) {
       var el = $(id); if (!el) return;
       var lines = stats ? statsText(stats) : [];
+      if (id === 'h-sum' && thanksShown()) lines = [];   // כרטיס התודה כבר מספר את זה
       el.classList.toggle('hidden', !lines.length);
       el.innerHTML = '';
       if (!lines.length) return;
       el.appendChild(mk('div', 'sum-kicker', T('הערב שלך 💛', 'Votre soirée 💛')));
       lines.forEach(function (x) { el.appendChild(mk('p', '', x)); });
+    });
+  }
+
+  // ---------- כרטיס תודה מהבוקר שאחרי ----------
+  // תודה בשם, שורה חמה (שתיהן מהגיליון: thanks_title, thanks_text, ובצרפתית _fr), מה האורח עשה בערב,
+  // ואם בטלפון הזה נשארו תמונות שלא סיימו לעלות: כפתור "להשלים את ההעלאה". אפשר לסגור, והוא לא חוזר.
+  var tyLast = -1;
+  function thanksShown() { return !!(B.thanks && me && !me.isAdmin && !load('hodaya.thanksClosed')); }
+  function renderThanks() {
+    var box = $('h-thanks'); if (!box) return;
+    if (!thanksShown()) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    var c = B.content || {};
+    var first = String(me.name || '').trim().split(/\s+/)[0] || '';
+    var title = String((FR ? c.thanks_title_fr : c.thanks_title) || (FR ? 'Merci beaucoup, {name} !' : 'תודה רבה, {name}!'));
+    title = first ? title.replace(/\{name\}/g, first) : title.replace(/[,،]?\s*\{name\}/g, '');
+    var text = String((FR ? c.thanks_text_fr : c.thanks_text) || '');
+    var st = stats || {}, facts = [];
+    if (st.photos) facts.push(['image', FR ? (st.photos === 1 ? 'Vous avez ajouté une photo à l’album de Hadas' : 'Vous avez ajouté ' + st.photos + ' photos à l’album de Hadas')
+      : (st.photos === 1 ? 'העלית תמונה אחת לאלבום של הדס' : 'העלית ' + st.photos + ' תמונות לאלבום של הדס')]);
+    if (st.wish) facts.push(['wish', T('כתבת ברכה להדס, שתיפתח בגיל 12', 'Vous avez écrit un vœu pour Hadas, qu’elle ouvrira à 12 ans')]);
+    var g = st.game;
+    if (g && g.total) {
+      var res = g.done >= g.total ? (g.place ? T('מקום ' + g.place, frPlace(g.place) + ' place') : T('כל המשימות הושלמו', 'tous les défis réussis'))
+        : T(g.done + ' מתוך ' + g.total + ' משימות', g.done + ' défis sur ' + g.total);
+      facts.push(['trophy', g.team && g.names ? T('שיחקת במשחק האלבום בצוות של ' + g.names + ' · ' + res, 'Vous avez joué au jeu de l’album dans l’équipe de ' + g.names + ' · ' + res)
+        : T('שיחקת במשחק האלבום · ' + res, 'Vous avez joué au jeu de l’album · ' + res)]);
+    }
+    var left = items.filter(function (it) { return it.stage === 'small' || it.stage === 'orig'; }).length;
+    var h = '<button type="button" class="ty-x" id="ty-x" aria-label="' + T('לסגור', 'Fermer') + '">' + icon('x') + '</button>' +
+      '<div class="ty-ico" aria-hidden="true">' + icon('heart') + '</div>' +
+      '<h2 class="ty-t">' + esc(title) + '</h2>' + (text ? '<p class="ty-p">' + esc(text) + '</p>' : '');
+    if (facts.length) h += '<ul class="ty-facts">' + facts.map(function (f) { return '<li>' + icon(f[0]) + '<span>' + esc(f[1]) + '</span></li>'; }).join('') + '</ul>';
+    if (left) {
+      var p = progress();
+      h += '<div class="ty-up"><p>' + esc(FR ? (left === 1 ? 'Une de vos photos n’a pas fini d’être envoyée depuis ce téléphone.' : left + ' de vos photos n’ont pas fini d’être envoyées depuis ce téléphone.')
+        : (left === 1 ? 'תמונה אחת שלך עוד לא סיימה לעלות מהטלפון הזה.' : left + ' תמונות שלך עוד לא סיימו לעלות מהטלפון הזה.')) + (p.pct ? ' <b>' + p.pct + '%</b>' : '') + '</p>' +
+        '<button type="button" class="btn" id="ty-resume">' + icon('up') + '<span>' + T('להשלים את ההעלאה', 'Terminer l’envoi') + '</span></button></div>';
+    } else if (st.photos) {
+      h += '<p class="ty-ok">' + icon('check-c') + '<span>' + esc(FR ? (st.photos === 1 ? 'Votre photo est bien arrivée dans l’album.' : 'Toutes vos photos sont bien arrivées dans l’album.')
+        : (st.photos === 1 ? 'התמונה שלך הגיעה לאלבום.' : 'כל התמונות שלך הגיעו לאלבום.')) + '</span></p>';
+    }
+    if (B.sign || B.sign_fr) h += '<p class="ty-sign">' + esc(FR ? (B.sign_fr || B.sign) : B.sign) + '</p>';
+    box.innerHTML = h;
+    box.classList.remove('hidden');
+    $('ty-x').addEventListener('click', function () { save('hodaya.thanksClosed', 1); renderThanks(); renderStats(); });
+    var r = $('ty-resume');
+    if (r) r.addEventListener('click', function () {
+      // מחזירים לתור גם תמונות שחיכו לניסיון הבא, וממשיכים מאותה נקודה. התקדמות מלאה במסך "תודה שהייתם איתנו"
+      items.forEach(function (it) { if (it.stage === 'small' || it.stage === 'orig') { it.waitUntil = 0; it.tries = 0; } });
+      pump(); renderStatus(); go('back');
     });
   }
 
@@ -3725,7 +4521,7 @@ window.__hodayaStart = function () {
   function poll() {
     if (polling) return;
     if (document.visibilityState !== 'visible' || current === 'qr') { pollTimer = setTimeout(poll, pollDelay); return; }
-    var wantFeed = current === 'photos' || !!viewing;
+    var wantFeed = current === 'photos' || current === 'home' || !!viewing;
     polling = true; pollStarted = Date.now(); soonAt = 0;
     var mySeq = ++pollSeq;
     // פעם בחצי דקה הדף מספר לשרת שהוא פתוח, כדי שהמנהל יוכל להעביר את הקריאה למי שמחובר
@@ -3745,6 +4541,7 @@ window.__hodayaStart = function () {
         feedVersion = res.version;
         feed.forEach(function (p) { if (localPhotos[p.id]) { p.local = localPhotos[p.id].local; delete localPhotos[p.id]; } });
         renderGrid();
+        if (current === 'home') renderHomeStrip();
         if (viewing) refreshViewer();
         if (live.ch) loadGame(false);
       }
@@ -3775,26 +4572,36 @@ window.__hodayaStart = function () {
     var b = $('test-banner'); if (!b) return;
     b.classList.toggle('hidden', !live.test);
     document.body.classList.toggle('testing', !!live.test);
+    layoutTop();
   }
   renderTestBanner();
 
   // התראת רגע מהמארחים: כרטיס בולט ורטט קצר, פעם אחת לכל התראה. בלי פוש: רק מי שהדף פתוח אצלו
   var momentLs = load('hodaya.moment') || {};
+  // התראת רגע: חלונית קצרה שקופצת פעם אחת לכל התראה (נזכרים לפי השעה שבה נשלחה), ונעלמת לבד אחרי 6 שניות או בלחיצה.
+  // מי שפותח את הדף בדקות שאחרי השליחה מקבל אותה גם, פעם אחת. כשהדף ברקע מחכים שיחזור, כדי שלא תתפספס.
+  var momentTimer = null, momentShown = null;
+  function hideMoment() {
+    clearTimeout(momentTimer); momentShown = null;
+    var box = $('moment'); if (!box || box.classList.contains('hidden')) return;
+    box.classList.remove('in'); box.classList.add('out');
+    setTimeout(function () { if (!momentShown) box.classList.add('hidden'); box.classList.remove('out'); }, 320);
+  }
   function renderMoment() {
     var box = $('moment'); if (!box) return;
-    var m = live.moment, on = !!(m && m.t && B.page !== 'qr' && momentLs.closed !== m.at && (!m.race || raceIn()));
-    box.classList.toggle('hidden', !on);
-    if (!on) return;
+    var m = live.moment;
+    if (momentShown && (!m || m.at !== momentShown)) hideMoment();   // המארחים הסתירו אותה, או שהגיעה חדשה
+    var want = !!(m && m.t && B.page !== 'qr' && momentLs.seen !== m.at && (!m.race || raceIn()));
+    if (!want || document.hidden) return;
+    momentLs.seen = m.at; save('hodaya.moment', momentLs);
+    momentShown = m.at;
     $('moment-text').textContent = (FR && m.tf) || m.t;
-    if (momentLs.vib !== m.at) {
-      momentLs.vib = m.at; save('hodaya.moment', momentLs);
-      try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { }
-    }
+    box.classList.remove('hidden', 'out', 'in'); void box.offsetWidth; box.classList.add('in');
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { }
+    clearTimeout(momentTimer); momentTimer = setTimeout(hideMoment, 6000);
   }
-  $('moment-x').addEventListener('click', function () {
-    if (live.moment) { momentLs.closed = live.moment.at; save('hodaya.moment', momentLs); }
-    renderMoment();
-  });
+  $('moment').addEventListener('click', hideMoment);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMoment(); });
   renderMoment();
   function applyLive(l) {
     var admin = !!(me && me.isAdmin), wasLeader = isReadingLeader();
@@ -3823,7 +4630,8 @@ window.__hodayaStart = function () {
     if (current === 'photos') renderGame();
     renderWinners();
     if (current === 'home' && admin && (syncChanged || chChanged || winChanged || testChanged || fzChanged || bigChanged)) renderPanel();
-    if (!admin && fzChanged && l.fz && game && game.on && current === 'photos') toast(T('🏁 המירוץ לאלבום הסתיים! תודה לכולם. התמונות ממשיכות להיכנס לאלבום.', '🏁 La course à l’album est terminée ! Merci à tous. Les photos continuent d’entrer dans l’album.'), 6000);
+    if (current === 'home') renderNow();
+    if (!admin && fzChanged && l.fz && game && game.on && current === 'photos') toast(T('🏁 משחק האלבום הסתיים! תודה לכולם. התמונות ממשיכות להיכנס לאלבום.', '🏁 Le jeu de l’album est terminé ! Merci à tous. Les photos continuent d’entrer dans l’album.'), 6000);
   }
 
   // ---------- משחק הצילום (אופציונלי, המנהל מדליק) ----------
@@ -3839,7 +4647,7 @@ window.__hodayaStart = function () {
     BAD_PARTNER_PHONE: T('המספר לא נראה תקין. נסו שוב, למשל 0521234567.', 'Ce numéro ne semble pas valide. Réessayez, par exemple 0521234567.'),
     SELF_PARTNER: T('זה המספר שלך 😊 הקלידו את המספר של בן או בת הזוג.', 'C’est votre propre numéro 😊 Entrez celui de votre conjoint.'),
     GAME_OFF: T('משחק הצילום כבוי כרגע.', 'Le jeu photo est arrêté pour le moment.'),
-    GAME_FROZEN: T('המירוץ לאלבום הסתיים 🏁 התמונות ממשיכות להיכנס לאלבום, רק כבר לא נספרות כמשימה.', 'La course à l’album est terminée 🏁 Les photos continuent d’entrer dans l’album, mais ne comptent plus comme défi.'),
+    GAME_FROZEN: T('משחק האלבום הסתיים 🏁 התמונות ממשיכות להיכנס לאלבום, רק כבר לא נספרות כמשימה.', 'Le jeu de l’album est terminé 🏁 Les photos continuent d’entrer dans l’album, mais ne comptent plus comme défi.'),
     INVITE_GONE: T('ההזמנה הזו כבר לא בתוקף. אולי היא בוטלה, או שהמזמין כבר בצוות אחר.', 'Cette invitation n’est plus valable. Elle a peut-être été annulée, ou la personne est déjà dans une autre équipe.'),
     NOT_ASKED: T('רגע, קודם עונים איך מכירים את הדס, ואז מקבלים משימות 😊', 'Un instant : dites-nous d’abord comment vous connaissez Hadas, et vous recevrez vos défis 😊'),
     NO_TASK: T('המשימה הזו כבר לא ברשימה שלכם. הרשימה התעדכנה.', 'Ce défi n’est plus dans votre liste. La liste a été mise à jour.'),
@@ -3901,10 +4709,10 @@ window.__hodayaStart = function () {
   }
 
   function leaveRaceBtn() {
-    return btn('linkbtn g-leave', T('🌿 לצאת מהמירוץ ולצלם בכיף', '🌿 Quitter la course et photographier librement'), function () {
-      if (!confirm(T('לצאת מהמירוץ? המשימות ייעלמו מהמסך' + (game && game.team ? ', הצוות יתפרק' : '') + ', והתמונות שכבר צילמתם נשארות באלבום. אפשר לחזור מתי שרוצים.', 'Quitter la course ? Les défis disparaîtront' + (game && game.team ? ', l’équipe sera séparée' : '') + ', et les photos déjà prises restent dans l’album. Vous pouvez revenir quand vous voulez.'))) return;
+    return btn('linkbtn g-leave', T('🌿 לצאת מהמשחק ולצלם בכיף', '🌿 Quitter le jeu et photographier librement'), function () {
+      if (!confirm(T('לצאת מהמשחק? המשימות ייעלמו מהמסך' + (game && game.team ? ', הצוות יתפרק' : '') + ', והתמונות שכבר צילמתם נשארות באלבום. אפשר לחזור מתי שרוצים.', 'Quitter le jeu ? Les défis disparaîtront' + (game && game.team ? ', l’équipe sera séparée' : '') + ', et les photos déjà prises restent dans l’album. Vous pouvez revenir quand vous voulez.'))) return;
       chooseRace(false, true);
-      toast(T('🌿 יצאתם מהמירוץ. ממשיכים לצלם בכיף, וכל תמונה נכנסת לאלבום.', '🌿 Vous avez quitté la course. Continuez à photographier, chaque photo entre dans l’album.'), 5000);
+      toast(T('🌿 יצאתם מהמשחק. ממשיכים לצלם בכיף, וכל תמונה נכנסת לאלבום.', '🌿 Vous avez quitté le jeu. Continuez à photographier, chaque photo entre dans l’album.'), 5000);
     });
   }
   function frPlace(n) { return n === 1 ? '1re' : n + 'e'; }
@@ -4005,7 +4813,7 @@ window.__hodayaStart = function () {
     var bar = mk('div', 'g-bar'), fill = mk('i'); fill.style.width = (game.total ? Math.round(100 * game.done / game.total) : 0) + '%';
     bar.appendChild(fill); box.appendChild(bar);
     box.classList.toggle('g-frozen', !!live.fz);
-    if (live.fz) box.appendChild(mk('div', 'g-note g-fz', T('🏁 המירוץ הסתיים! תודה לכולם. התמונות ממשיכות להיכנס לאלבום של הדס, רק כבר לא נספרות כמשימה.', '🏁 La course est terminée ! Merci à tous. Les photos continuent d’entrer dans l’album de Hadas, mais ne comptent plus comme défi.')));
+    if (live.fz) box.appendChild(mk('div', 'g-note g-fz', T('🏁 המשחק הסתיים! תודה לכולם. התמונות ממשיכות להיכנס לאלבום של הדס, רק כבר לא נספרות כמשימה.', '🏁 Le jeu est terminé ! Merci à tous. Les photos continuent d’entrer dans l’album de Hadas, mais ne comptent plus comme défi.')));
     box.appendChild(mk('div', 'g-count', game.done + T(' מתוך ', ' sur ') + game.total + (game.done ? ' ✓' : '') + (game.done && game.done < game.total ? T(' · ממשיכים!', ' · On continue !') : '')));
     if (game.total && game.done === game.total) {
       if (game.place) box.appendChild(mk('div', 'g-place', T('סיימתם במקום ' + game.place + '! 🏆', 'Vous avez terminé à la ' + frPlace(game.place) + ' place ! 🏆')));
@@ -4180,7 +4988,7 @@ window.__hodayaStart = function () {
   $('w-close').addEventListener('click', function () { $('w-screen').classList.add('hidden'); });
 
   // =====================================================================
-  //  המירוץ לאלבום: ניהול (רק למנהל)
+  //  משחק האלבום: ניהול (רק למנהל)
   //  כל הנתונים מגיעים בשתי קריאות (raceAdmin + missingShots), ומתרעננים לבד כל 20 שניות
   //  כשהטאב פתוח. כל פעולה (כוכב, נחשב / לא נחשב, לוח, סגירה) אפשר לבטל בפס "לבטל" למשך 2 דקות.
   // =====================================================================
@@ -4210,7 +5018,7 @@ window.__hodayaStart = function () {
   function isIdle(u) { return !u.place && (!u.last || agoMin(u.last) >= IDLE_MIN); }
   function clockText(forGuests) {
     var r = race; if (!r) return '';
-    if (r.frozen) return forGuests ? '🏁 המירוץ הסתיים! תודה לכולם' : '🔒 המירוץ נסגר' + (r.frozenAt ? ' ב-' + r.frozenAt : '') + '. הניקוד קפוא, והתמונות ממשיכות להיכנס לאלבום.';
+    if (r.frozen) return forGuests ? '🏁 המשחק הסתיים! תודה לכולם' : '🔒 המשחק נסגר' + (r.frozenAt ? ' ב-' + r.frozenAt : '') + '. הניקוד קפוא, והתמונות ממשיכות להיכנס לאלבום.';
     if (r.late) return forGuests ? '⭐ כל המשימות שעוד בלי תמונה פתוחות עכשיו לכולם!' : '⭐ מ-' + r.from + ' כל משימה שעוד בלי תמונה פתוחה בלוח לכולם (' + r.boardCount + ' בלוח).';
     if (r.minsToBoard >= 0) return forGuests ? '⏳ עוד ' + minsText(r.minsToBoard) + ' כל המשימות נפתחות לכולם' : '⏳ עוד ' + minsText(r.minsToBoard) + ' (ב-' + r.from + ') כל משימה שעוד בלי תמונה תעלה ללוח לבד.';
     return forGuests ? '' : r.from ? 'ביום האירוע, מ-' + r.from + ', כל משימה שעוד בלי תמונה תעלה ללוח לבד.' : '';
@@ -4220,7 +5028,7 @@ window.__hodayaStart = function () {
     var fin = race.units.filter(function (u) { return u.place; }).length;
     var rv = race.review.filter(function (x) { return !x.off; }).length;
     $('h-race-stats').textContent = (race.units.length ? n2(race.units.length, 'צוות אחד', '# צוותים') + ' · ' + (fin ? fin + ' סיימו' : 'עוד אף צוות לא סיים') : 'עוד אין צוותים') +
-      (race.joined != null ? ' · 📸 ' + race.joined + ' אורחים הצטרפו למירוץ, 🌿 ' + (race.optedOut || 0) + ' בחרו רק לצלם בכיף' : '');
+      (race.joined != null ? ' · 📸 ' + race.joined + ' אורחים הצטרפו למשחק, 🌿 ' + (race.optedOut || 0) + ' בחרו רק לצלם בכיף' : '');
     var rc = $('h-review-cnt'); rc.textContent = rv ? String(rv) : ''; rc.classList.toggle('hidden', !rv);
     $('h-race-clock').textContent = clockText(false);
     $('h-race-upd').textContent = 'עודכן ב-' + hhmm(Date.now()) + ' · מתעדכן לבד';
@@ -4256,7 +5064,7 @@ window.__hodayaStart = function () {
 
   // ---- הכרזה מהירה: לחיצה, אישור, ונשלח לכולם (גם בצרפתית) ----
   var QUICK = [
-    ['🏁 המירוץ התחיל', '🏁 המירוץ לאלבום התחיל! פתחו את "תמונות מהערב" וקבלו משימות צילום', '🏁 La course à l’album commence ! Ouvrez « Photos de la soirée » pour recevoir vos défis'],
+    ['🏁 המשחק התחיל', '🏁 משחק האלבום התחיל! פתחו את "תמונות מהערב" וקבלו משימות צילום', '🏁 Le jeu de l’album commence ! Ouvrez « Photos de la soirée » pour recevoir vos défis'],
     ['⭐ משימות חדשות בלוח', '⭐ יש משימות חדשות בלוח! מי לוקח?', '⭐ De nouveaux défis sur le tableau ! Qui les prend ?'],
     ['⏳ הזדמנות אחרונה', '⏳ הזדמנות אחרונה למשימות הצילום!', '⏳ Dernière chance pour les défis photo !'],
     ['🏆 עוד מעט מכריזים', '🏆 עוד כמה דקות מכריזים על המנצחים!', '🏆 On annonce les gagnants dans quelques minutes !']
@@ -4450,7 +5258,7 @@ window.__hodayaStart = function () {
   function renderBig() {
     var b = $('h-big-in'); b.innerHTML = '';
     b.appendChild(mk('div', 'big-k', T(B.title, B.title_fr) || ''));
-    b.appendChild(mk('h1', 'big-t', '🏁 המירוץ לאלבום של הדס'));
+    b.appendChild(mk('h1', 'big-t', '🏁 משחק האלבום של הדס'));
     if (!race) { b.appendChild(mk('p', 'big-c', 'טוען…')); return; }
     var c = clockText(true); if (c) b.appendChild(mk('p', 'big-c', c));
     var ol = mk('ol', 'big-list');
@@ -4604,7 +5412,7 @@ window.__hodayaStart = function () {
         var img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.decoding = 'async';
         if (Object.keys(tiles).length < 6) { try { img.fetchPriority = 'high'; img.loading = 'eager'; } catch (e) { } }
         var cap = document.createElement('div'); cap.className = 'cap';
-        cap.innerHTML = '<span class="n"></span><span class="rx"></span><span class="ct"></span>';
+        cap.innerHTML = '<span class="n" data-ugc></span><span class="rx"></span><span class="ct" data-ugc></span>';
         var badge = document.createElement('span'); badge.className = 'badge';
         var tl = document.createElement('span'); tl.className = 'task';
         el.appendChild(img); el.appendChild(cap); el.appendChild(badge); el.appendChild(tl);
@@ -4684,7 +5492,7 @@ window.__hodayaStart = function () {
           empty.setAttribute('data-k', 'e' + FR);
           empty.innerHTML = '<div class="ee-ico">📸</div><b>' + T('היו הראשונים לצלם!', 'Soyez les premiers à photographier !') + '</b><span>' +
             T('כל תמונה שתעלו תופיע כאן אצל כולם, ותיכנס לאלבום של הדס.', 'Chaque photo apparaîtra ici chez tout le monde, et entrera dans l’album de Hadas.') + '</span>' +
-            '<button type="button" class="btn ee-go">' + T('📷 לצלם את התמונה הראשונה', '📷 Prendre la première photo') + '</button>';
+            '<button type="button" class="btn ee-go">' + T('➕ להוסיף את התמונה הראשונה', '➕ Ajouter la première photo') + '</button>';
           empty.querySelector('.ee-go').addEventListener('click', function () { $('p-pick').click(); });
         }
       } else {
@@ -4718,6 +5526,7 @@ window.__hodayaStart = function () {
     renderPill();
   }
   // אחרי תגובה: האימוג׳י "קופץ" על התמונה, ואחרי פחות משנייה חוזרים לגלריה לבד
+  var RX_NAMES = { '❤': ['לב', 'Cœur'], '👍': ['אהבתי', 'J’aime'], '😮': ['וואו', 'Waouh'], '😂': ['מצחיק', 'Drôle'] };
   function reactPop(emoji) {
     var st = $('v-stage'), el = document.createElement('div');
     el.className = 'vpop'; el.textContent = emoji; el.setAttribute('aria-hidden', 'true');
@@ -4738,13 +5547,13 @@ window.__hodayaStart = function () {
     $('v-cap-text').textContent = p.cap && !editing ? '"' + p.cap + '"' : '';
     $('v-cap-edit').classList.toggle('hidden', !canCap || editing);
     $('v-cap-edit').textContent = p.cap ? T('✏ לערוך כיתוב', '✏ Modifier la légende') : T('✏ להוסיף כיתוב', '✏ Ajouter une légende');
-    var box = $('v-reacts'); box.innerHTML = '';
+    var box = $('v-reacts'); box.innerHTML = ''; box.style.setProperty('--n', (B.reactions || []).length || 4);
     (B.reactions || []).forEach(function (e) {
       var who = (p.r && p.r[e]) || [];
       var b = document.createElement('button');
       b.className = who.indexOf(me && me.token) >= 0 ? 'mine' : '';
       b.innerHTML = e + (who.length ? '<small>' + who.length + '</small>' : '');
-      b.setAttribute('aria-label', e + (who.length ? ' ' + who.length : ''));
+      b.setAttribute('aria-label', (RX_NAMES[e.replace(/\uFE0F/g, '')] ? T(RX_NAMES[e.replace(/\uFE0F/g, '')][0], RX_NAMES[e.replace(/\uFE0F/g, '')][1]) : e) + (who.length ? ' ' + who.length : ''));
       b.addEventListener('click', function () {
         var on = b.className !== 'mine';
         doReact(p, e);
@@ -4917,7 +5726,8 @@ window.__hodayaStart = function () {
       });
     });
     if (items.length) {
-      if (current !== 'qr' && !reopened) go('back', true);
+      if (current !== 'qr' && !reopened && !thanksShown()) go('back', true);
+      renderThanks();
       renderStatus(); renderGrid();
       pump();
     }
@@ -4929,8 +5739,8 @@ window.__hodayaStart = function () {
   (function () { var t0 = (window.performance && performance.timing && performance.timing.navigationStart) || 0, el = Date.now() - t0;
     setTimeout(hideSplash, t0 && el < 700 ? 700 - el : 60); })();
   refreshMe();
-  // הבחירה כבר ידועה מקומית (גם 'עוד לא בחר'): שואלים מיד. אחרת מחכים לשרת, שאולי זוכר בחירה ממכשיר אחר
-  setTimeout(function () { if (me && ('race' in me)) maybeAskRace(); }, 600);
+  // הבחירה כבר ידועה מקומית (גם 'עוד לא בחר'): הכרטיס מופיע מיד אם פותחים ישר את התמונות. אחרת מחכים לשרת, שאולי זוכר בחירה ממכשיר אחר
+  if (me && ('race' in me)) maybeAskRace();
   // פתיחה מהירה מנתונים ששמורים בטלפון (בעמוד המהיר): מיד בודקים מה השתנה מאז
   if (B.stale) feedSoon(300); else if (current !== 'photos') feedSoon(pollDelay);
 })();
